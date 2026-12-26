@@ -24,6 +24,17 @@ This is my chess trainer. It goes through my chess.com games, finds the habits t
 
 **It remembers.** Every plan, note and lesson goes into a memory bank you can search, along with the thinking habits that keep coming up.
 
+## What it found in my games
+
+I ran it on 3,110 of my own games. Two habits hold up, in recent games and in older ones:
+
+- **I lose won games on the clock.** Clearly winning with under a minute left, I score 55%. My opponents score 71% in the same spot. With more time, there is no gap.
+- **I spend my time too early.** When I use 30 seconds more than my opponent on moves 11 to 25, I score 34% where our ratings predict 47%.
+
+[![My score in nine situations, against the score to expect](docs/findings.svg)](docs/findings.md)
+
+[The full findings](docs/findings.md) also cover what stayed uncertain and what turned out to be noise. They are totals only: my games and my opponents are not in this repository.
+
 ## How a plan is tested
 
 1. **Your words become moves.** "I play knight to c5, then push b4" is read as `Nc5 b4`. "If he plays Nd7" is read as a reply you expect. You can also play the moves on the board or draw arrows.
@@ -33,7 +44,7 @@ This is my chess trainer. It goes through my chess.com games, finds the habits t
 
 ![The plan tested against the strongest replies, next to the engine's choices and the master's move](docs/lines.png)
 
-The board comes with ten positions from classic games by Rubinstein, Nimzowitsch, Capablanca, Botvinnik and others, so you can try it before analysing your own. My own games are not in this repository.
+The board comes with ten positions from classic games by Rubinstein, Nimzowitsch, Capablanca, Botvinnik and others, so you can try it before analysing your own.
 
 ## Try the board
 
@@ -84,6 +95,7 @@ Screening many patterns will still turn up some by chance, and an association is
 | `web/runtime.js` | saving, speech and the model, inside or outside Claude |
 | `web/app.js` | the board and the pages |
 | `analysis/` | the game analysis tools; [data formats](docs/data-contract.md) |
+| `docs/findings.md` | what the analysis found in my games |
 | `positions/games.pgn` | the classic games; `StudyPly` marks the move to plan |
 
 ## Tests

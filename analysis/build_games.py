@@ -11,7 +11,7 @@ import time
 import chess
 import chess.pgn
 
-ME = sys.argv[1].lower()
+ME = sys.argv[1].lower() if len(sys.argv) > 1 else ""
 
 
 def one(g):
@@ -56,11 +56,24 @@ def one(g):
     )
 
 
+def add_gaps(games):
+    """Seconds between the end of the previous game and the start of this one, whatever the time control."""
+    last = None
+    for g in games:  # oldest first; the start is the end minus the time both players used
+        used = 0
+        for clocks in (g["clk"][::2], g["clk"][1::2]):
+            clocks = [c for c in clocks if c is not None]
+            used += g["base"] + g["inc"] * len(clocks) - clocks[-1] if clocks else 0
+        g["gap"] = None if last is None else g["ts"] - used - last
+        last = g["ts"]
+
+
 if __name__ == "__main__":
     G = [g for f in sorted(glob.glob(sys.argv[2] + "/*.json")) for g in json.load(open(f))["games"]]
     with mp.Pool() as p:
         R = [r for r in p.imap(one, G, 50) if r and len(r["uci"]) > 1]
     R.sort(key=lambda r: r["ts"])
+    add_gaps(R)
     with open(sys.argv[3], "w") as f:
         for r in R:
             f.write(json.dumps(r) + "\n")

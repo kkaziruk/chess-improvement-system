@@ -107,6 +107,13 @@ GAME = [
         slow_middlegame,
     ),
     Pattern(
+        "first-game-back",
+        "First game after a break of 30 minutes or more",
+        "The first game of a sitting.",
+        "any",
+        lambda g, me: me and g["gap"] is not None and g["gap"] >= 1800,
+    ),
+    Pattern(
         "own-d-pawn-only",
         "You keep a d-pawn and your opponent has none",
         "Your central d-pawn stays and theirs is gone.",

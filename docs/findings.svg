@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 704" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>My score in nine situations, against the score to expect</title>
+<rect width="1200" height="704" rx="14" fill="#14120f"/>
+<text x="36.0" y="52.0" font-size="27" fill="#f3ead6" text-anchor="start" font-weight="650" stroke="#14120f" stroke-width="5" paint-order="stroke">Where my points go</text>
+<text x="36.0" y="82.0" font-size="17" fill="#b3a994" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">Score in blitz games since June 2026. A draw counts as half a point.</text>
+<circle cx="520" cy="114" r="7" fill="#d8b15c" stroke="#d8b15c" stroke-width="2.5"/>
+<text x="535.0" y="120.0" font-size="16" fill="#b3a994" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">my score, strong evidence</text>
+<circle cx="756" cy="114" r="7" fill="#14120f" stroke="#d8b15c" stroke-width="2.5"/>
+<text x="771.0" y="120.0" font-size="16" fill="#b3a994" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">my score, tentative</text>
+<circle cx="940" cy="114" r="7" fill="#b3a994" stroke="#b3a994" stroke-width="2.5"/>
+<text x="955.0" y="120.0" font-size="16" fill="#b3a994" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">score to expect</text>
+<line x1="520.0" x2="520.0" y1="150" y2="654" stroke="#38332a"/>
+<text x="520.0" y="680.0" font-size="15" fill="#b3a994" text-anchor="middle" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">20%</text>
+<line x1="618.3" x2="618.3" y1="150" y2="654" stroke="#38332a"/>
+<text x="618.3" y="680.0" font-size="15" fill="#b3a994" text-anchor="middle" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">30%</text>
+<line x1="716.7" x2="716.7" y1="150" y2="654" stroke="#38332a"/>
+<text x="716.7" y="680.0" font-size="15" fill="#b3a994" text-anchor="middle" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">40%</text>
+<line x1="815.0" x2="815.0" y1="150" y2="654" stroke="#38332a"/>
+<text x="815.0" y="680.0" font-size="15" fill="#b3a994" text-anchor="middle" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">50%</text>
+<line x1="913.3" x2="913.3" y1="150" y2="654" stroke="#38332a"/>
+<text x="913.3" y="680.0" font-size="15" fill="#b3a994" text-anchor="middle" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">60%</text>
+<line x1="1011.7" x2="1011.7" y1="150" y2="654" stroke="#38332a"/>
+<text x="1011.7" y="680.0" font-size="15" fill="#b3a994" text-anchor="middle" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">70%</text>
+<line x1="1110.0" x2="1110.0" y1="150" y2="654" stroke="#38332a"/>
+<text x="1110.0" y="680.0" font-size="15" fill="#b3a994" text-anchor="middle" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">80%</text>
+<text x="36.0" y="179.0" font-size="17" fill="#f3ead6" text-anchor="start" font-weight="650" stroke="#14120f" stroke-width="5" paint-order="stroke">Winning positions with under a minute left</text>
+<text x="36.0" y="198.0" font-size="14" fill="#b3a994" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">345 games</text>
+<line x1="860.2" x2="1018.5" y1="178.0" y2="178.0" stroke="#d8b15c" stroke-width="2" opacity=".55"/>
+<circle cx="1018.5" cy="178.0" r="7" fill="#b3a994" stroke="#14120f" stroke-width="2"/>
+<circle cx="860.2" cy="178.0" r="8" fill="#d8b15c" stroke="#d8b15c" stroke-width="2.5"/>
+<text x="843.2" y="184.0" font-size="17" fill="#f3ead6" text-anchor="end" font-weight="650" stroke="#14120f" stroke-width="5" paint-order="stroke">55%</text>
+<text x="36.0" y="235.0" font-size="17" fill="#f3ead6" text-anchor="start" font-weight="650" stroke="#14120f" stroke-width="5" paint-order="stroke">Slow play on moves 11 to 25</text>
+<text x="36.0" y="254.0" font-size="14" fill="#b3a994" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">434 games</text>
+<line x1="660.6" x2="780.6" y1="234.0" y2="234.0" stroke="#d8b15c" stroke-width="2" opacity=".55"/>
+<circle cx="780.6" cy="234.0" r="7" fill="#b3a994" stroke="#14120f" stroke-width="2"/>
+<circle cx="660.6" cy="234.0" r="8" fill="#d8b15c" stroke="#d8b15c" stroke-width="2.5"/>
+<text x="643.6" y="240.0" font-size="17" fill="#f3ead6" text-anchor="end" font-weight="650" stroke="#14120f" stroke-width="5" paint-order="stroke">34%</text>
+<text x="36.0" y="291.0" font-size="17" fill="#f3ead6" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">Ruy Lopez as Black</text>
+<text x="36.0" y="310.0" font-size="14" fill="#b3a994" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">55 games</text>
+<line x1="564.2" x2="772.7" y1="290.0" y2="290.0" stroke="#d8b15c" stroke-width="2" opacity=".55"/>
+<circle cx="772.7" cy="290.0" r="7" fill="#b3a994" stroke="#14120f" stroke-width="2"/>
+<circle cx="564.2" cy="290.0" r="8" fill="#14120f" stroke="#d8b15c" stroke-width="2.5"/>
+<text x="547.2" y="296.0" font-size="17" fill="#f3ead6" text-anchor="end" font-weight="650" stroke="#14120f" stroke-width="5" paint-order="stroke">24%</text>
+<text x="36.0" y="347.0" font-size="17" fill="#f3ead6" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">Closed e4/e5 centres as Black</text>
+<text x="36.0" y="366.0" font-size="14" fill="#b3a994" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">39 games</text>
+<line x1="613.4" x2="780.6" y1="346.0" y2="346.0" stroke="#d8b15c" stroke-width="2" opacity=".55"/>
+<circle cx="780.6" cy="346.0" r="7" fill="#b3a994" stroke="#14120f" stroke-width="2"/>
+<circle cx="613.4" cy="346.0" r="8" fill="#14120f" stroke="#d8b15c" stroke-width="2.5"/>
+<text x="596.4" y="352.0" font-size="17" fill="#f3ead6" text-anchor="end" font-weight="650" stroke="#14120f" stroke-width="5" paint-order="stroke">30%</text>
+<text x="36.0" y="403.0" font-size="17" fill="#f3ead6" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">First game after a break of 30 minutes or more</text>
+<text x="36.0" y="422.0" font-size="14" fill="#b3a994" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">566 games</text>
+<line x1="749.1" x2="788.4" y1="402.0" y2="402.0" stroke="#d8b15c" stroke-width="2" opacity=".55"/>
+<circle cx="788.4" cy="402.0" r="7" fill="#b3a994" stroke="#14120f" stroke-width="2"/>
+<circle cx="749.1" cy="402.0" r="8" fill="#14120f" stroke="#d8b15c" stroke-width="2.5"/>
+<text x="732.1" y="408.0" font-size="17" fill="#f3ead6" text-anchor="end" font-weight="650" stroke="#14120f" stroke-width="5" paint-order="stroke">43%</text>
+<text x="36.0" y="459.0" font-size="17" fill="#f3ead6" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">Caro-Kann as Black</text>
+<text x="36.0" y="478.0" font-size="14" fill="#b3a994" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">166 games</text>
+<line x1="797.3" x2="777.6" y1="458.0" y2="458.0" stroke="#d8b15c" stroke-width="2" opacity=".55"/>
+<circle cx="777.6" cy="458.0" r="7" fill="#b3a994" stroke="#14120f" stroke-width="2"/>
+<circle cx="797.3" cy="458.0" r="8" fill="#14120f" stroke="#d8b15c" stroke-width="2.5"/>
+<text x="814.3" y="464.0" font-size="17" fill="#f3ead6" text-anchor="start" font-weight="650" stroke="#14120f" stroke-width="5" paint-order="stroke">48%</text>
+<text x="36.0" y="515.0" font-size="17" fill="#f3ead6" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">Winning positions with time in hand</text>
+<text x="36.0" y="534.0" font-size="14" fill="#b3a994" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">925 games</text>
+<line x1="1060.8" x2="1037.2" y1="514.0" y2="514.0" stroke="#d8b15c" stroke-width="2" opacity=".55"/>
+<circle cx="1037.2" cy="514.0" r="7" fill="#b3a994" stroke="#14120f" stroke-width="2"/>
+<circle cx="1060.8" cy="514.0" r="8" fill="#14120f" stroke="#d8b15c" stroke-width="2.5"/>
+<text x="1077.8" y="520.0" font-size="17" fill="#f3ead6" text-anchor="start" font-weight="650" stroke="#14120f" stroke-width="5" paint-order="stroke">75%</text>
+<text x="36.0" y="571.0" font-size="17" fill="#f3ead6" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">I keep a d-pawn and my opponent has none</text>
+<text x="36.0" y="590.0" font-size="14" fill="#b3a994" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">146 games</text>
+<line x1="876.0" x2="790.4" y1="570.0" y2="570.0" stroke="#d8b15c" stroke-width="2" opacity=".55"/>
+<circle cx="790.4" cy="570.0" r="7" fill="#b3a994" stroke="#14120f" stroke-width="2"/>
+<circle cx="876.0" cy="570.0" r="8" fill="#14120f" stroke="#d8b15c" stroke-width="2.5"/>
+<text x="893.0" y="576.0" font-size="17" fill="#f3ead6" text-anchor="start" font-weight="650" stroke="#14120f" stroke-width="5" paint-order="stroke">56%</text>
+<text x="36.0" y="627.0" font-size="17" fill="#f3ead6" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">Symmetrical d4/d5 centres with an open e-file, as Black</text>
+<text x="36.0" y="646.0" font-size="14" fill="#b3a994" text-anchor="start" font-weight="400" stroke="#14120f" stroke-width="5" paint-order="stroke">69 games</text>
+<line x1="885.8" x2="789.4" y1="626.0" y2="626.0" stroke="#d8b15c" stroke-width="2" opacity=".55"/>
+<circle cx="789.4" cy="626.0" r="7" fill="#b3a994" stroke="#14120f" stroke-width="2"/>
+<circle cx="885.8" cy="626.0" r="8" fill="#14120f" stroke="#d8b15c" stroke-width="2.5"/>
+<text x="902.8" y="632.0" font-size="17" fill="#f3ead6" text-anchor="start" font-weight="650" stroke="#14120f" stroke-width="5" paint-order="stroke">57%</text>
+</svg>

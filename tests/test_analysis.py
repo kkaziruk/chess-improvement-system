@@ -14,6 +14,7 @@ import pytest
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "analysis"))
 from analyze import select  # noqa: E402
+from build_games import add_gaps  # noqa: E402
 from features import describe, phase, structure, wp  # noqa: E402
 from openings import family  # noqa: E402
 from patterns import GAME, measure, period  # noqa: E402
@@ -77,6 +78,15 @@ def test_newest_games_are_analysed_first():
 def test_openings_and_periods():
     assert family(dict(color="black", first="e4 e5 Nf3 Nc6 Bb5 a6".split())) == "Ruy Lopez"
     assert period("2026-07-01") == "break" and period("2026-10-01") == "term"
+
+
+def test_a_new_sitting_starts_after_a_break():
+    # each game lasts 100 seconds: White uses 60, Black 40
+    games = [dict(ts=t, base=300, inc=0, clk=[270, 280, 240, 260]) for t in (1000, 1110, 4000)]
+    add_gaps(games)
+    assert [g["gap"] for g in games] == [None, 10, 2790]
+    first = next(p for p in GAME if p.id == "first-game-back")
+    assert [first.test(g, True) for g in games] == [False, False, True]
 
 
 def test_a_pattern_is_measured_against_the_rating_expectation():

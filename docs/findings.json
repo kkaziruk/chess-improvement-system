@@ -1,0 +1,140 @@
+{
+ "note": "Totals only: my blitz games since 2026-06-01, with earlier blitz games as a check. A score counts a draw as half a point.",
+ "patterns": [
+  {
+   "id": "win-under-a-minute",
+   "title": "Winning positions with under a minute left",
+   "definition": "5+0 blitz games in which, before at least one of my own moves, my win probability was 80 or more with under 60 seconds on my clock. The baseline applies the same test to the opponents and gives the opponents' score.",
+   "games": 345,
+   "score": 0.546,
+   "baseline": 0.707,
+   "baseline_is": "opponents in the same situation",
+   "earlier": {
+    "games": 201,
+    "score": 0.5,
+    "baseline": 0.76
+   },
+   "confidence": "strong"
+  },
+  {
+   "id": "win-with-time",
+   "title": "Winning positions with time in hand",
+   "definition": "5+0 blitz games in which my win probability was 80 or more before at least one own move with 60 seconds or more left, and never 80 or more with under 60 seconds left. Does not overlap with win-under-a-minute. The baseline applies the same test to the opponents and gives the opponents' score.",
+   "games": 925,
+   "score": 0.75,
+   "baseline": 0.726,
+   "baseline_is": "opponents in the same situation",
+   "earlier": {
+    "games": 445,
+    "score": 0.711,
+    "baseline": 0.718
+   },
+   "confidence": "tentative"
+  },
+  {
+   "id": "slow-moves-11-25",
+   "title": "Slow play on moves 11 to 25",
+   "definition": "5+0 blitz games that lasted at least 25 full moves, in which I spent at least 30 seconds more than the opponent in total over moves 11 to 25.",
+   "games": 434,
+   "score": 0.343,
+   "baseline": 0.465,
+   "baseline_is": "score expected from ratings",
+   "earlier": {
+    "games": 288,
+    "score": 0.326,
+    "baseline": 0.473
+   },
+   "confidence": "strong"
+  },
+  {
+   "id": "first-game-back",
+   "title": "First game after a break of 30 minutes or more",
+   "definition": "Blitz games that are the first of a sitting. A new sitting starts 30 or more minutes after the previous game ended.",
+   "games": 566,
+   "score": 0.433,
+   "baseline": 0.473,
+   "baseline_is": "score expected from ratings",
+   "earlier": {
+    "games": 354,
+    "score": 0.394,
+    "baseline": 0.473
+   },
+   "confidence": "tentative"
+  },
+  {
+   "id": "own-d-pawn-only",
+   "title": "I keep a d-pawn and my opponent has none",
+   "definition": "Blitz games whose most common middlegame pawn structure was 'One-sided centre' with my side the one that kept the d-pawn.",
+   "games": 146,
+   "score": 0.562,
+   "baseline": 0.475,
+   "baseline_is": "score expected from ratings",
+   "earlier": {
+    "games": 76,
+    "score": 0.599,
+    "baseline": 0.484
+   },
+   "confidence": "tentative"
+  },
+  {
+   "id": "ruy-lopez-black",
+   "title": "Ruy Lopez as Black",
+   "definition": "Blitz games with Black that began 1.e4 e5 2.Nf3 Nc6 3.Bb5.",
+   "games": 55,
+   "score": 0.245,
+   "baseline": 0.457,
+   "baseline_is": "score expected from ratings",
+   "earlier": {
+    "games": 4,
+    "score": 0.5,
+    "baseline": 0.46
+   },
+   "confidence": "tentative"
+  },
+  {
+   "id": "closed-e4e5-black-results",
+   "title": "Closed e4/e5 centres as Black",
+   "definition": "Blitz games with Black whose most common middlegame pawn structure was 'Closed e4/e5 centre'.",
+   "games": 39,
+   "score": 0.295,
+   "baseline": 0.465,
+   "baseline_is": "score expected from ratings",
+   "earlier": {
+    "games": 6,
+    "score": 0.333,
+    "baseline": 0.493
+   },
+   "confidence": "tentative"
+  },
+  {
+   "id": "open-e-file-d4d5-black",
+   "title": "Symmetrical d4/d5 centres with an open e-file, as Black",
+   "definition": "Blitz games with Black whose most common middlegame pawn structure was 'Symmetrical d4/d5, open e-file'.",
+   "games": 69,
+   "score": 0.572,
+   "baseline": 0.474,
+   "baseline_is": "score expected from ratings",
+   "earlier": {
+    "games": 62,
+    "score": 0.411,
+    "baseline": 0.479
+   },
+   "confidence": "tentative"
+  },
+  {
+   "id": "caro-kann-black",
+   "title": "Caro-Kann as Black",
+   "definition": "Blitz games with Black that began 1.e4 c6.",
+   "games": 166,
+   "score": 0.482,
+   "baseline": 0.462,
+   "baseline_is": "score expected from ratings",
+   "earlier": {
+    "games": 92,
+    "score": 0.543,
+    "baseline": 0.484
+   },
+   "confidence": "tentative"
+  }
+ ]
+}
