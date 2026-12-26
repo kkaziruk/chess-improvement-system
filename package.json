@@ -1,8 +1,8 @@
 {
-  "name": "middlegame-planner",
+  "name": "chess-trainer",
   "version": "1.0.0",
   "private": true,
-  "description": "Explain your plan in a chess middlegame, then have Stockfish test it",
+  "description": "Finds the habits that cost you points in your chess games, then trains them",
   "license": "GPL-3.0-or-later",
   "scripts": {
     "start": "http-server web -p 8000 -c-1",

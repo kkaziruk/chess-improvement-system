@@ -1,27 +1,41 @@
-![Middlegame planner. Chess training: state a plan, and Stockfish tests it](docs/header.png)
+# Chess Trainer
 
-# Middlegame Planner
-
-Puzzles tell you there is something to find. A real middlegame doesn't.
-
-This is a chess training board for the part in between: you get a position with no hints, explain your plan in your own words, and commit to it. Stockfish then plays the strongest replies against *your* plan, and a coach asks about the flaw it found before showing you the answer.
+This is my chess trainer. It goes through my chess.com games, finds the habits that cost me points, and turns those moments into positions to train on. Then I explain my plan out loud, Stockfish tries to break it, and a coach asks me what I missed.
 
 ![The coach asks what is wrong with the move, with the board set to that moment](docs/question.png)
 
-## What happens when you commit
+## What it does
+
+**It studies your games.** Give it a chess.com username and it downloads every game, checks every move with Stockfish, and looks for what keeps going wrong:
+
+| Question | Tool |
+|---|---|
+| Where do I make more mistakes than my opponents: which phase, which piece, how much time left? | `screen.py` |
+| Do I win my winning positions, and what happens when I'm short of time? | `patterns.py`, `timeloss.py` |
+| Which openings score better or worse than my rating says they should? | `openings.py` |
+| Which pawn structures suit me? | `screen.py`, `patterns.py` |
+| Am I getting better, week by week? | `patterns.py` |
+
+**It picks out the moments that matter.** Costly mistakes, hard decisions you got right, quiet positions with several good plans, and won games that slipped away. Any of them can go on the training board.
+
+**It trains how you think.** You get a position with no hints. Say, type or play your plan, or draw it with arrows. Stockfish answers with the strongest replies, and the coach asks about the flaw before showing the answer.
+
+**It lets you play the position out** against Stockfish, and tells you where it slipped.
+
+**It remembers.** Every plan, note and lesson goes into a memory bank you can search, along with the thinking habits that keep coming up.
+
+## How a plan is tested
 
 1. **Your words become moves.** "I play knight to c5, then push b4" is read as `Nc5 b4`. "If he plays Nd7" is read as a reply you expect. You can also play the moves on the board or draw arrows.
 2. **The plan is stress-tested.** Your moves are played in order against the engine's best replies. If a later move fails, Stockfish may insert up to two preparing moves before the plan counts as broken, because "right idea, wrong moment" is a different mistake from "wrong idea".
 3. **The coach asks first.** You get a question only for a flaw that matters: a move that costs about 12% or more in winning chances, a line that relies on a weak reply, a wrong verdict on who is better, a threat you missed, or a plan with no moves in it. Three questions at most, and the hints never name the move until your third try.
 4. **You see the evidence.** Every claim comes with a line you can step through on the board.
 
-Then you can play the position out against Stockfish, write your own lesson, and find it all again in the memory bank.
-
 ![The plan tested against the strongest replies, next to the engine's choices and the master's move](docs/lines.png)
 
-The ten positions come from classic games between 1895 and 1938, by Rubinstein, Nimzowitsch, Capablanca, Botvinnik and others.
+The board comes with ten positions from classic games by Rubinstein, Nimzowitsch, Capablanca, Botvinnik and others, so you can try it before analysing your own. My own games are not in this repository.
 
-## Run it
+## Try the board
 
 No build step. Any static file server works:
 
@@ -33,9 +47,9 @@ Open http://localhost:8000. The engine runs in the browser and your work is save
 
 The coach works from fixed rules over the engine's results. When the page runs as a Claude artifact, a language model takes over the wording: it reads looser speech, writes the review and rates the thinking. It is given the engine's lines as facts, any move it mentions that is not in a checked line is labelled as unchecked, and its ratings are capped by what the engine found.
 
-## Find your own patterns
+## Analyse your own games
 
-`analysis/` turns a chess.com history into training positions. It needs Python 3.10+ and [Stockfish](https://stockfishchess.org/download/).
+The tools in `analysis/` need Python 3.10+ and [Stockfish](https://stockfishchess.org/download/).
 
 ```sh
 pip install -r requirements.txt
@@ -52,7 +66,7 @@ python positions.py own ../data/out/games.jsonl ../data/out/moments.jsonl ../web
 
 `openings.py` and `timeloss.py` read the same table, for results by opening and for games lost on the clock.
 
-How it avoids fooling you:
+How the analysis avoids fooling you:
 
 - **Your opponents are the control group.** They played the same games on the same clock, so "I blunder in time trouble" only counts if you do it more than they do.
 - **Errors are clustered by game.** Ten blunders in one bad game are not ten independent pieces of evidence.
@@ -83,6 +97,7 @@ python -m pytest tests   # structures, statistics, and the whole pipeline on mad
 
 ## Not done yet
 
+- You choose which of your positions go on the board. It does not yet pick the next one from your weakest pattern.
 - There is no evidence yet that training this way improves results.
 - The board always promotes to a queen.
 - Reading a plan from words without a language model only understands moves. Ideas such as "bring the knight to the outpost" need a move, on the board or in words.
