@@ -1,3 +1,5 @@
+![Chess improvement system: finds what costs me points, then trains it](docs/header.png)
+
 # Chess Improvement System
 
 This is my chess improvement system. It goes through my chess.com games, finds the habits that cost me points, and turns those moments into positions to train on. Then I explain my plan out loud, Stockfish tries to break it, and a coach asks me what I missed.
