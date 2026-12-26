@@ -4,6 +4,8 @@
 
 This is my chess improvement system. It goes through my chess.com games, finds the habits that cost me points, and turns those moments into positions to train on. Then I explain my plan out loud, Stockfish tries to break it, and a coach asks me what I missed.
 
+**[Open the training board](https://kkaziruk.github.io/chess-improvement-system/)**. It runs in your browser, with nothing to install.
+
 An engine can tell you the best move in any position, and you can still make the same mistake for years. It never shows you the habit behind the move. Finding that habit takes thousands of games, a fair comparison, and care not to mistake chance for a pattern. Fixing it means catching the thought before the move is played.
 
 ![The coach asks what is wrong with the move, with the board set to that moment](docs/question.png)
