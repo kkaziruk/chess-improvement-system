@@ -172,6 +172,16 @@ test('the review names what failed and the habit that would help', () => {
   assert.equal(r.habit, 'replies');
 });
 
+test('a sound single move is told to become a full plan, not to keep doing this', () => {
+  const holds = { move: 'Nc5', status: 'holds', cp: 30 };
+  const p = { ...position(0), best: [{ cp: 20, san: ['Nc5'] }] };
+  const text = 'We are equal. I play Nc5';
+  const one = b.localReview(analysis({ steps: [holds], own: ['Nc5'], text }), p);
+  const two = b.localReview(analysis({ steps: [holds], own: ['Nc5', 'b4'], text }), p);
+  assert.equal(one.habit, 'concrete');
+  assert.equal(two.habit, 'none');
+});
+
 test('ratings from a model cannot exceed what the engine found', () => {
   const all = Object.fromEntries(
     ['judge', 'features', 'candidates', 'opponent', 'calc', 'plan'].map((k) => [k, { s: 3 }]),

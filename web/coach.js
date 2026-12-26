@@ -400,7 +400,10 @@ function localReview(a, p) {
     end === undefined
       ? 'There was no move to test, so the plan stays an idea.'
       : `You start at ${fmt(base)}. Against the strongest replies, your plan ends at ${fmt(end)}.`;
+  const oneMove = a.own.length < 2 && !a.checks.some((k) => k.line.length > 2);
   const habit =
-    { breaks: 'replies', reply: 'replies', judge: 'assess' }[found[0]?.kind] || found[0]?.kind || 'none';
+    { breaks: 'replies', reply: 'replies', judge: 'assess' }[found[0]?.kind] ||
+    found[0]?.kind ||
+    (oneMove ? 'concrete' : 'none');
   return { summary, missed, right, habit };
 }
