@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+# downloaded games and engine results are personal: keep them out of the repository
+data/
+*.pkl
+*.db
+*.jsonl
