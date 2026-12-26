@@ -1,6 +1,8 @@
-# Chess Trainer
+# Chess Improvement System
 
-This is my chess trainer. It goes through my chess.com games, finds the habits that cost me points, and turns those moments into positions to train on. Then I explain my plan out loud, Stockfish tries to break it, and a coach asks me what I missed.
+This is my chess improvement system. It goes through my chess.com games, finds the habits that cost me points, and turns those moments into positions to train on. Then I explain my plan out loud, Stockfish tries to break it, and a coach asks me what I missed.
+
+An engine can tell you the best move in any position, and you can still make the same mistake for years. It never shows you the habit behind the move. Finding that habit takes thousands of games, a fair comparison, and care not to mistake chance for a pattern. Fixing it means catching the thought before the move is played.
 
 ![The coach asks what is wrong with the move, with the board set to that moment](docs/question.png)
 
@@ -56,7 +58,7 @@ python -m http.server 8000 --directory web
 
 Open http://localhost:8000. The engine runs in the browser and your work is saved there. Speech uses the browser's own recogniser, which in Chrome sends audio to Google; typing does not send anything.
 
-The coach works from fixed rules over the engine's results. When the page runs as a Claude artifact, a language model takes over the wording: it reads looser speech, writes the review and rates the thinking. It is given the engine's lines as facts, any move it mentions that is not in a checked line is labelled as unchecked, and its ratings are capped by what the engine found.
+The coach works from fixed rules over the engine's results.
 
 ## Analyse your own games
 
@@ -91,8 +93,8 @@ Screening many patterns will still turn up some by chance, and an association is
 |---|---|
 | `web/engine.js` | Stockfish in a worker, move parsing, the stress test |
 | `web/coach.js` | which flaws get a question, how answers are graded, reading a plan from words |
-| `web/prompts.js` | everything said to a language model, when there is one |
-| `web/runtime.js` | saving, speech and the model, inside or outside Claude |
+| `web/prompts.js` | prompts for an optional language-model coach |
+| `web/runtime.js` | saving, speech and other services the page can use |
 | `web/app.js` | the board and the pages |
 | `analysis/` | the game analysis tools; [data formats](docs/data-contract.md) |
 | `docs/findings.md` | what the analysis found in my games |
@@ -112,7 +114,7 @@ python -m pytest tests   # structures, statistics, and the whole pipeline on mad
 - You choose which of your positions go on the board. It does not yet pick the next one from your weakest pattern.
 - There is no evidence yet that training this way improves results.
 - The board always promotes to a queen.
-- Reading a plan from words without a language model only understands moves. Ideas such as "bring the knight to the outpost" need a move, on the board or in words.
+- Reading a plan from words only understands moves. Ideas such as "bring the knight to the outpost" need a move, on the board or in words.
 
 ## Licence
 

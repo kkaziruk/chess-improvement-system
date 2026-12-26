@@ -1,5 +1,5 @@
 {
-  "name": "chess-trainer",
+  "name": "chess-improvement-system",
   "version": "1.0.0",
   "private": true,
   "description": "Finds the habits that cost you points in your chess games, then trains them",
