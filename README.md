@@ -1,4 +1,4 @@
-![Middlegame planner: say your plan, and Stockfish tries to break it](docs/header.png)
+![Middlegame planner. Chess training: state a plan, and Stockfish tests it](docs/header.png)
 
 # Middlegame Planner
 
