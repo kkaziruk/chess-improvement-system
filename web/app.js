@@ -1620,12 +1620,14 @@
   function tab(n) {
     $('view-board').hidden = n;
     $('view-notebook').hidden = !n;
-    $('tab-board').setAttribute('aria-pressed', !n);
-    $('tab-notebook').setAttribute('aria-pressed', n);
     if (n) notebook();
   }
-  $('tab-board').onclick = () => tab(false);
-  $('tab-notebook').onclick = () => tab(true);
+  // the address picks the page: #memory, #some-position-id, or nothing for the board as you left it
+  const asked = () => POS.findIndex((p) => p.id === location.hash.slice(1));
+  addEventListener('hashchange', () => {
+    tab(location.hash === '#memory');
+    if (asked() >= 0) go(asked());
+  });
   $('search').oninput = notebook;
   function mini(p) {
     const g = new Chess(p.fen),
@@ -1795,7 +1797,7 @@
                     textContent: 'Open',
                     onclick() {
                       if (busy) return;
-                      tab(false);
+                      location.hash = 'board';
                       go(i, a);
                     },
                   }),
@@ -1828,10 +1830,10 @@
       work('The positions could not be loaded. Reload the page to try again.');
       return;
     }
-    // board.html#some-id opens that position; otherwise carry on where you left off
-    const asked = POS.findIndex((p) => p.id === location.hash.slice(1)),
-      at = asked < 0 ? POS.findIndex((p) => p.id === store.get('pb-at')) : asked;
+    // carry on where you left off, unless the address names a position
+    const at = asked() < 0 ? POS.findIndex((p) => p.id === store.get('pb-at')) : asked();
     go(at < 0 ? 0 : at);
+    tab(location.hash === '#memory');
     $('engine-state').textContent = 'Loading Stockfish…';
     eng.start().then(
       () => ($('engine-state').textContent = eng.kind + ' is ready.'),

@@ -3,41 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="vendor/pieces/wN.svg" />
-    <title>World Championship games</title>
+    <title>Games, Lekochess</title>
     <meta
       name="description"
-      content="Every World Championship game from 1886 to 2024, checked with Stockfish. A map of openings in space, an opening explorer, one moment a day to solve, and winning positions to win again."
+      content="My games and every World Championship game from 1886 to 2024, checked with Stockfish. A map of openings in space, an opening explorer, one moment a day to solve, and winning positions to win again."
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <script src="look.js"></script>
-    <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
+    <script src="frame.js"></script>
+    <link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="library/library.css" />
-    <link rel="stylesheet" href="site-bar.css" />
     <link rel="stylesheet" href="library/repertoire.css" />
   </head>
   <body>
-    <header>
-      <div class="site" role="navigation" aria-label="Site">
-        <a href="./" aria-label="Home"><img src="vendor/pieces/wN.svg" alt="" /></a>
-        <a href="board.html">Planning board</a>
-        <h1>Games</h1>
-      </div>
-      <nav aria-label="Sections">
-        <a id="nav-map" href="#map">Map</a><a id="nav-today" href="#today">Today</a
-        ><a id="nav-explorer" href="#explorer">Explorer</a
-        ><a id="nav-repertoire" href="#repertoire">Repertoire</a><a id="nav-walk" href="#walk">Walk</a
-        ><a id="nav-again" href="#again">Rescue</a><a id="nav-matches" href="#matches">Matches</a>
-      </nav>
-      <span class="hd"
-        ><span data-music="calm"></span
-        ><span class="looks" role="group" aria-label="Colors"
-          ><button data-v="stone" aria-label="Stone and ink blue" title="Stone and ink blue">
-            <i style="background: #2f4a6d"></i></button
-          ><button data-v="espresso" aria-label="Espresso and cream" title="Espresso and cream">
-            <i style="background: #7a5438"></i></button></span
-      ></span>
-    </header>
     <div id="loading">
       <p id="load-t" role="status">Loading the games</p>
       <div class="lb"><i id="load-bar"></i></div>
@@ -54,11 +33,7 @@
             placeholder="What are you looking for?"
             aria-label="Search the games"
           /><button type="button" id="map-clear" aria-label="Clear search" hidden>×</button>
-          <div id="map-ideas">
-            <button type="button">kasparov won</button><button type="button">comeback</button
-            ><button type="button">isolated queen's pawn</button><button type="button">1972</button
-            ><button type="button">e4 e5 Nf3 Nc6 Bb5 Nf6</button>
-          </div>
+          <div id="map-ideas"></div>
         </form>
         <div id="map-path" hidden></div>
         <section id="map-play" aria-label="Play moves to filter the map" hidden>
@@ -78,12 +53,10 @@
           <div class="tabs" id="map-group" role="group" aria-label="Group by">
             <button data-v="fam" aria-pressed="true">Opening</button
             ><button data-v="str" aria-pressed="false">Pawn structure</button
-            ><button data-v="match" aria-pressed="false">Match</button>
+            ><button data-v="match" aria-pressed="false" id="by-match">Match</button>
           </div>
           <button id="map-open" hidden>Play moves</button><button id="zoom-fit" hidden>See all</button
-          ><span id="map-key" class="key" hidden
-            ><b class="w">White won</b><b class="d">Drawn</b><b class="l">Black won</b></span
-          >
+          ><span id="map-key" class="key" hidden><b class="w"></b><b class="d"></b><b class="l"></b></span>
         </div>
       </main>
       <main id="view-explorer" class="two" hidden>
@@ -253,7 +226,7 @@
             <div id="g-list"></div>
             <p class="sub">
               The labels are worked out with Stockfish from how much each move changed the winning chances.
-              <a href="./#credits">Credits</a>.
+              <a href="./#about" target="_top">Credits</a>.
             </p>
           </div>
           <div id="gp-notes" hidden>
@@ -268,7 +241,6 @@
         </section>
       </main>
     </div>
-    <script src="music/music.js"></script>
     <script src="vendor/chess.js"></script>
     <script src="engine.js"></script>
     <script src="library/core.js"></script>

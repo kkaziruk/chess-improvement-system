@@ -1,5 +1,5 @@
-// The landing page: a worked example that plays by itself, and the ten positions as small boards.
-{
+// Home: three things to do now, and a worked example that plays by itself. Returns what stops it.
+function startHome() {
   const $ = (id) => document.getElementById(id);
   const el = (tag, props, ...kids) => {
     const e = Object.assign(document.createElement(tag), props);
@@ -128,25 +128,59 @@
     playing(false);
   } else playing(true);
 
-  // ---------- the ten positions ----------
-  fetch('positions.json')
-    .then((r) => r.json())
-    .then((all) =>
-      $('positions').replaceChildren(
-        ...all.map((p) => {
-          const s = p.source,
-            last = (n) => n.split(' ').pop(),
-            host = el('div');
-          new Board(host, p.fen, p.side === 'black');
-          return el(
-            'a',
-            { href: 'board.html#' + p.id },
-            host,
-            el('b', { textContent: `${last(s.white)} v ${last(s.black)}` }),
-            el('span', { textContent: `${s.year}, ${p.side === 'black' ? 'Black' : 'White'} to move` }),
-          );
-        }),
+  // ---------- the three cards ----------
+  const json = (u) => fetch(u).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${u} ${r.status}`))));
+  const card = (href, fen, kind, title, go) => {
+    const b = el('div', { ariaHidden: 'true' });
+    new Board(b, fen, fen.split(' ')[1] === 'b');
+    return el(
+      'a',
+      { className: 'card', href: '#' + href },
+      b,
+      el(
+        'div',
+        {},
+        el('span', { className: 'kind', textContent: kind }),
+        el('h2', { textContent: title }),
+        el('span', { className: 'go', textContent: go }),
       ),
-    )
-    .catch(() => $('positions').closest('section').remove());
+    );
+  };
+  const mover = (fen) => (fen.split(' ')[1] === 'b' ? 'Black' : 'White'),
+    // the same count of days as today.js and the same position the planning board opens with
+    today = new Date(),
+    day = Math.max(
+      0,
+      Math.round(
+        (Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(2026, 11, 27)) / 864e5,
+      ),
+    );
+  const last = () => {
+    try {
+      return JSON.parse(localStorage.getItem('pb-at'));
+    } catch {
+      return null;
+    }
+  };
+  Promise.all([json('positions.json'), json('library/day.json'), json('mine/rescue.json')])
+    .then(([plans, days, slips]) => {
+      const plan = plans.find((p) => p.id === last()) || plans[0],
+        d = days[day % days.length],
+        // a different game each day, with the picture taken where you take over
+        slip = slips[day % slips.length];
+      $('cards').replaceChildren(
+        card('board', plan.fen, 'Planning board', `${mover(plan.fen)} to move`, 'Make a plan'),
+        card('today', d.fen, 'Position of the day', `${mover(d.fen)} has one good move`, 'Find it'),
+        card(
+          `again-${slip[0]}`,
+          slip[3],
+          'One that got away',
+          `I was winning as ${mover(slip[3])}`,
+          'Win it for me',
+        ),
+      );
+    })
+    .catch((e) => console.warn(e));
+
+  return () => clearTimeout(timer);
 }

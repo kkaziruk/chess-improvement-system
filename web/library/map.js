@@ -132,7 +132,7 @@
       (A.op === B.op ? 0.14 : 0) +
       0.22 * Math.max(0, 1 - Math.abs(Math.min(A.q, 60) - Math.min(B.q, 60)) / 30) +
       0.15 * Math.max(0, 1 - Math.abs(a.n - b.n) / 60) +
-      (a.res === b.res ? 0.12 : 0) +
+      (a.out === b.out ? 0.12 : 0) +
       (a.how === b.how ? 0.08 : 0);
     if (a.checked && b.checked)
       st += 0.15 * Math.max(0, 1 - (Math.abs(a.low - b.low) + Math.abs(a.high - b.high)) / 80);
@@ -452,7 +452,7 @@
       }),
       el('span', {
         textContent: n
-          ? `${n.toLocaleString()} game${n === 1 ? '' : 's'}, White scores ${pc(score(through.map((n) => n.g)))}`
+          ? `${n.toLocaleString()} game${n === 1 ? '' : 's'}, ${WHO} scores ${pc(score(through.map((n) => n.g)))}`
           : 'No game got here',
       }),
     );
@@ -689,7 +689,7 @@
   const lineup = (w, cap) => {
     if (w.L && w.cap === cap) return w;
     w.cap = cap;
-    cx.font = '700 100px Figtree,sans-serif';
+    cx.font = '700 100px "Source Serif 4",serif';
     w.L = wrap(w.t, cap * 100);
     w.wid = Math.max(...w.L.map((l) => cx.measureText(l).width)) / 100;
     return w;
@@ -697,7 +697,7 @@
   const write = (o) => {
     cx.globalAlpha = o.al;
     if (o.R) mini(o.n, o.x, o.by, o.R, o.hot);
-    cx.font = `${o.wt} ${o.px}px Figtree,sans-serif`;
+    cx.font = `${o.wt} ${o.px}px "Source Serif 4",serif`;
     cx.lineWidth = Math.min(9, 3 + o.px * 0.12);
     cx.strokeStyle = ink.bg;
     cx.fillStyle = o.col;
@@ -707,7 +707,7 @@
       cx.fillText(l, o.x, y);
     });
     if (o.sub) {
-      cx.font = `500 13px Figtree,sans-serif`;
+      cx.font = `500 13px "Source Serif 4",serif`;
       cx.lineWidth = 4;
       cx.fillStyle = ink.soft;
       const y = o.y + o.L.length * o.px * 0.52 + 11;
@@ -849,7 +849,7 @@
             ? f.me
               ? f.n.g.name
               : f.why || f.n.g.name
-            : `${got(f).length} game${got(f).length === 1 ? '' : 's'}, White scores ${pc(score(got(f).map((n) => n.g)))}`
+            : `${got(f).length} game${got(f).length === 1 ? '' : 's'}, ${WHO} scores ${pc(score(got(f).map((n) => n.g)))}`
           : null;
       const R = f.n
         ? Math.min(
@@ -952,7 +952,7 @@
     cx.beginPath();
     cx.arc(x, y, R, 0, 7);
     cx.lineWidth = Math.max(2.5, R * 0.1);
-    cx.strokeStyle = ink[n.g.res];
+    cx.strokeStyle = ink[n.g.out];
     cx.stroke();
     if (hot) {
       cx.beginPath();
@@ -1025,8 +1025,12 @@
       g.str,
       g.full[0],
       g.full[1],
-      g.event,
-      g.res === 1 ? 'drew draw' : `won lost ${g.wins}-won ${g.loses}-lost`,
+      g.where,
+      MINE
+        ? ['lost', 'drew draw', 'won'][g.out]
+        : g.res === 1
+          ? 'drew draw'
+          : `won lost ${g.wins}-won ${g.loses}-lost`,
       g.year,
       g.comeback ? 'comeback' : '',
       g.slipped ? 'got away' : '',
@@ -1112,7 +1116,7 @@
   const list = (a, f) => el('div', { className: 'grs' }, ...a.map((g) => row(g, f?.(g))));
   const rec = (a) => {
     const c = [0, 0, 0];
-    a.forEach((g) => c[g.res]++);
+    a.forEach((g) => c[g.out]++);
     return c;
   };
   function panel() {
@@ -1151,7 +1155,7 @@
             el('h2', { textContent: g.name }),
             el('p', {
               className: 'sub',
-              textContent: `${g.event}, game ${g.round}. ${g.verdict}. Shown at move ${Math.ceil(Math.min(g.n, PLY) / 2)}.`,
+              textContent: `${g.where}. ${g.verdict}. Shown at move ${Math.ceil(Math.min(g.n, PLY) / 2)}.`,
             }),
           ),
         ),
@@ -1237,7 +1241,7 @@
         el(
           'p',
           {},
-          el('b', { textContent: `White scores ${pc(s)}` }),
+          el('b', { textContent: `${WHO} scores ${pc(s)}` }),
           a.length < 40
             ? `. That is too few games to read much into.`
             : `. Over all of these games it is ${pc(score(G))}.`,
@@ -1276,11 +1280,11 @@
               bar(c[2], c[1], c[0]),
               c.filter(Boolean).length > 1
                 ? el('p', {
-                    textContent: `White scores ${pc(score(u))} in these.`,
+                    textContent: `${WHO} scores ${pc(score(u))} in these.`,
                   })
                 : el('p', {
                     className: 'sub',
-                    textContent: `All ${['won by Black', 'drawn', 'won by White'][u[0].res]}.`,
+                    textContent: `All ${(MINE ? ['lost', 'drawn', 'won'] : ['won by Black', 'drawn', 'won by White'])[u[0].out]}.`,
                   }),
               el(
                 'div',
@@ -1470,7 +1474,7 @@
     if (!n) return;
     T.replaceChildren(
       el('b', { textContent: n.g.name }),
-      el('span', { textContent: `${n.g.event}, game ${n.g.round}. ${n.g.verdict}` }),
+      el('span', { textContent: `${n.g.where}. ${n.g.verdict}` }),
     );
     T.style.left = Math.min(p[0] + 14, W - T.offsetWidth - 8) + 'px';
     T.style.top = Math.min(p[1] + 14, H - T.offsetHeight - 8) + 'px';
@@ -1508,11 +1512,12 @@
     $('map-q').value = '';
     search('');
   };
-  for (const b of $('map-ideas').children)
-    b.onclick = () => {
-      $('map-q').value = b.textContent;
-      search(b.textContent);
-    };
+  $('map-ideas').onclick = (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    $('map-q').value = b.textContent;
+    search(b.textContent);
+  };
   const size = () => {
     const r = cv.getBoundingClientRect();
     if (!r.width) return;
@@ -1543,7 +1548,7 @@
       swing(3, 6, 0.12);
       study();
       N = G.map((g) => ({ g }));
-      for (const g of G) g.names.forEach((n) => NAMED.add(plain(n)));
+      if (!MINE) for (const g of G) g.names.forEach((n) => NAMED.add(plain(n)));
       inks();
       size();
       if (W) {

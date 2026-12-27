@@ -59,7 +59,7 @@
     );
     $('wk-story').replaceChildren(el('h2', { textContent: x.title }), el('p', { textContent: x.text }));
     $('wk-key').hidden = !r.wrong;
-    $('wk-cap').textContent = `${g.names[0]} v ${g.names[1]}, ${g.event}, game ${g.round}`;
+    $('wk-cap').textContent = MINE ? g.where : `${g.title}, ${g.where}`;
     $('wk-open').onclick = () => openGame(x.id, x.ply);
     play();
   }

@@ -1,17 +1,22 @@
 @font-face {
-  font-family: Figtree;
-  src: url(fonts/figtree.woff2) format('woff2');
+  font-family: 'Source Serif 4';
+  src: url(fonts/source-serif-4.woff2) format('woff2');
   font-weight: 300 900;
   font-display: swap;
+  size-adjust: 103%;
 }
+/* the dark bar and its gold line */
 :root {
+  --bar: #0c2340;
+  --rim: #d39f10;
+  font-variant-numeric: lining-nums;
   color-scheme: light;
   --bg: #e9e7e1;
   --tint: #dcd9d0;
   --ink: #1f2a38;
   --soft: #565d69;
   --line: #c3bfb4;
-  --act: #2f4a6d;
+  --act: #1d3a63;
   --on: #fff;
   --good: #2b6140;
   --warn: #7a4a06;
@@ -24,6 +29,8 @@
   --arrow: #b4622d;
 }
 :root[data-look='espresso'] {
+  --bar: #35241b;
+  --rim: #c08a3e;
   --bg: #f4ecdd;
   --tint: #e7dac5;
   --ink: #35241b;
@@ -37,4 +44,9 @@
   --pick: rgba(74, 48, 35, 0.5);
   --dot: rgba(53, 36, 27, 0.5);
   --arrow: #a8481f;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.012em !important;
 }

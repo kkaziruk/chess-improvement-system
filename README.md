@@ -30,21 +30,19 @@ An engine can tell you the best move in any position, and you can still make the
 
 **It remembers.** Every plan, note and lesson goes into a memory bank you can search, along with the thinking habits that keep coming up.
 
-## The games library
+## The site
 
-The [games pages](https://kkaziruk.github.io/chess-improvement-system/games.html) hold every World Championship game from 1886 to 2024: 1,158 games, with every position checked by Stockfish.
+[Lekochess](https://kkaziruk.github.io/chess-improvement-system/) puts all of it in one place, with 3,110 of my own games and every World Championship game from 1886 to 2024. Every position in both was checked with Stockfish.
 
-[![The map of openings](web/library/map.jpg)](https://kkaziruk.github.io/chess-improvement-system/games.html)
+[![The home page: three positions to work on, and what the analysis found](docs/home.png)](https://kkaziruk.github.io/chess-improvement-system/)
 
-- **Map**: the openings, pawn structures or matches as names in space. Zoom in and they open into variations and then single games. Search takes names, results, years or moves ("kasparov won", "e4 c5 Nf3").
-- **Today**: one position a day with one clear answer. Every legal move was scored beforehand, so a wrong move shows the reply that punishes it.
-- **Explorer**: what was played from any position, how it scored, and what the engine thinks.
-- **Repertoire**: eight openings to start from. Add your own moves, notes and arrows, or paste a PGN. They stay in your browser.
-- **Walk**: famous moments, one board at a time.
-- **Rescue**: winning positions that a champion or challenger let slip. Take over and beat Stockfish, on a clock that gets shorter each time you succeed.
-- **Matches**: every match as a running score.
+- **Openings**: an explorer of what I played from any position, how I scored and what the engine thinks, and a repertoire where you add your own moves, notes and arrows, or paste a PGN.
+- **Practice**: the planning board, a position a day with one clear answer, and 40 winning positions I let slip. Take one over and beat Stockfish, on a clock that gets shorter each time you succeed.
+- **Learn**: the 1,158 World Championship games, with famous moves, every match as a running score, and the wins the champions let slip.
+- **Games**: my games as a map. Zoom in on an opening and it opens into variations and then single games. Search takes openings, results, months or moves ("caro-kann won", "e4 c6 d4 d5"). The highlights are my best moves and comebacks, picked by rule.
+- **Progress**: the findings below, and a memory bank of your own plans and notes, which stays in your browser.
 
-I use the same pages on my own games. Those stay private, so this version runs on games everyone knows.
+My games are published without the people I played, our ratings or the clock times.
 
 ## What it found in my games
 
@@ -55,7 +53,7 @@ I ran it on 3,110 of my own games. Two habits hold up, in recent games and in ol
 
 [![My score in nine situations, against the score to expect](docs/findings.svg)](docs/findings.md)
 
-[The full findings](docs/findings.md) also cover what stayed uncertain and what turned out to be noise. They are totals only: my games and my opponents are not in this repository.
+[The full findings](docs/findings.md) also cover what stayed uncertain and what turned out to be noise. My ratings and my opponents are not in this repository.
 
 ## How a plan is tested
 
@@ -97,7 +95,7 @@ python patterns.py ../data/table.pkl ../data/games.jsonl ../data/evals.db ../dat
 python positions.py own ../data/out/games.jsonl ../data/out/moments.jsonl ../web/positions.json --ids <position ids>
 ```
 
-To rebuild the games library, put the tables from [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) in `data/openings/`, then run `champions.py eval`, `champions.py check` and `champions.py write`.
+To rebuild the games library, put the tables from [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) in `data/openings/`, then run `champions.py eval`, `champions.py check` and `champions.py write`. `publish_games.py` turns a private library of your own games into the stripped files in `web/mine/`.
 
 `openings.py` and `timeloss.py` read the same table, for results by opening and for games lost on the clock.
 
@@ -119,7 +117,9 @@ Screening many patterns will still turn up some by chance, and an association is
 | `web/runtime.js` | saving, speech and other services the page can use |
 | `web/index.html`, `home.js` | the landing page |
 | `web/board.html`, `app.js` | the planning board and the memory bank |
-| `web/games.html`, `library/` | the games library and its data |
+| `web/index.html`, `shell.js` | the site: the bar, Home and the findings, with the pages below in frames |
+| `web/games.html`, `library/` | the map, explorer and games pages, with the World Championship games |
+| `web/mine/` | my own games, for the same pages |
 | `analysis/champions.py` | evaluates the World Championship games and writes that data |
 | `analysis/` | the game analysis tools; [data formats](docs/data-contract.md) |
 | `docs/findings.md` | what the analysis found in my games |

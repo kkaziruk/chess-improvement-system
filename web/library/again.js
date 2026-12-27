@@ -1,4 +1,4 @@
-// Rescue: World Championship positions that were winning and got away. Take over and finish them against Stockfish.
+// Rescue: positions that were winning and got away. Take over and finish them against Stockfish.
 let LOST = [];
 {
   const eng = new Engine(),
@@ -131,8 +131,8 @@ let LOST = [];
       `${g.res === 1 ? 'The game was drawn' : `${g.wins} won`}${k > 1 ? ` ${k} moves later` : ' soon after'}.`,
     ].join(' ');
   }
-  const versus = () => `${P.g.names[0]} v ${P.g.names[1]}`,
-    where = () => `${P.g.event}, game ${P.g.round}`;
+  const versus = () => P.g.title,
+    where = () => P.g.where;
   let shown = '';
   function panel() {
     const id =
@@ -225,8 +225,7 @@ let LOST = [];
     A.replaceChildren(
       el('h2', { textContent: 'Rescue a won game' }),
       el('p', {
-        textContent:
-          'World Championship games where a winning position slipped. Take over and finish it against Stockfish.',
+        textContent: `${MINE ? `${LOST.length} games of mine` : 'World Championship games'} where a winning position slipped. Take over and finish it against Stockfish.`,
       }),
       el(
         'div',
@@ -236,7 +235,7 @@ let LOST = [];
       el(
         'p',
         { className: 'idea' },
-        el('b', { textContent: `${versus()}, ${g.year}, game ${g.round}. ` }),
+        el('b', { textContent: `${MINE ? where() : `${versus()}, ${g.year}, game ${g.round}`}. ` }),
         facts(),
       ),
       el(
@@ -257,9 +256,9 @@ let LOST = [];
                   .map((p, i) =>
                     el('button', {
                       className: T(p.id).wins ? 'won' : T(p.id).tries ? 'miss' : '',
-                      'aria-label': `${t} ${i + 1}, ${who(p)}, ${p.g.year}, game ${p.g.round}, ${T(p.id).wins ? 'won' : T(p.id).tries ? 'not won yet' : 'not tried'}`,
+                      'aria-label': `${t} ${i + 1}, ${MINE ? p.g.title : `${who(p)}, ${p.g.year}, game ${p.g.round}`}, ${T(p.id).wins ? 'won' : T(p.id).tries ? 'not won yet' : 'not tried'}`,
                       'aria-pressed': p.id === P.id,
-                      textContent: p.g.year,
+                      textContent: MINE ? i + 1 : p.g.year,
                       title: p.g.pair,
                       onclick: () => put1(p),
                     }),
@@ -459,8 +458,10 @@ let LOST = [];
   });
   VIEWS.again = {
     title: 'Play again',
-    show() {
-      if (!P) put1(next());
+    show(id) {
+      const asked = id && P?.id !== id && LOST.find((x) => x[0] === id);
+      if (asked) put1(key(asked));
+      else if (!P) put1(next());
       else {
         shown = '';
         draw();

@@ -3,35 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="vendor/pieces/wN.svg" />
-    <title>Planning board</title>
+    <title>Planning board, Lekochess</title>
     <meta
       name="description"
       content="Explain your plan in a chess middlegame. Stockfish tests it against the strongest replies, and a coach asks questions before showing the answer."
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <script src="look.js"></script>
+    <script src="frame.js"></script>
     <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="app.css" />
-    <link rel="stylesheet" href="site-bar.css" />
   </head>
   <body>
-    <header>
-      <div class="site" role="navigation" aria-label="Site">
-        <a href="./" aria-label="Home"><img src="vendor/pieces/wN.svg" alt="" /></a>
-        <h1>Planning board</h1>
-        <a href="games.html">Games</a>
-      </div>
-      <nav aria-label="Sections">
-        <button id="tab-board" aria-pressed="true">Board</button
-        ><button id="tab-notebook" aria-pressed="false">Memory bank</button><span data-music="calm"></span
-        ><span class="looks" role="group" aria-label="Colors"
-          ><button data-v="stone" aria-label="Stone and ink blue" title="Stone and ink blue">
-            <i style="background: #2f4a6d"></i></button
-          ><button data-v="espresso" aria-label="Espresso and cream" title="Espresso and cream">
-            <i style="background: #7a5438"></i></button
-        ></span>
-      </nav>
-    </header>
     <main id="view-board">
       <div class="strip" id="strip" role="group" aria-label="Positions"></div>
       <section class="left" aria-label="Chess board">
@@ -134,9 +117,9 @@
         >licence</a
       >). Pieces by Colin M.L. Burnett, GPLv2+. Rules by
       <a href="https://github.com/jhlywa/chess.js">chess.js</a>. Font:
-      <a href="fonts/OFL-figtree.txt">Figtree</a>. <a href="music/credits.txt">Music credits</a>.
+      <a href="fonts/OFL-source-serif-4.txt">Source Serif 4</a>.
+      <a href="music/credits.txt">Music credits</a>.
     </footer>
-    <script src="music/music.js"></script>
     <script src="vendor/chess.js"></script>
     <script src="engine.js"></script>
     <script src="coach.js"></script>

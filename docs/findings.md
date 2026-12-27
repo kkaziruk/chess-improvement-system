@@ -1,6 +1,6 @@
 # What it found in my games
 
-I ran the analysis on 3,110 of my chess.com games. These are the totals. The games themselves, my opponents and my ratings are not published.
+I ran the analysis on 3,110 of my chess.com games. These are the totals. [The games themselves](https://kkaziruk.github.io/chess-improvement-system/#map) are on the site, without my opponents or our ratings.
 
 ![My score in nine situations, against the score to expect](findings.svg)
 

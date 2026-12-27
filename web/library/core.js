@@ -87,7 +87,14 @@ function keyOf(b, black) {
   return (x >>> 0) * 2097152 + ((y >>> 0) >>> 11);
 }
 
-// One game, always seen from White's side: res is 2 when White won, 1 for a draw, 0 when Black won.
+// The same pages show two collections: every World Championship game, or my own games (games.html?mine).
+const MINE = new URLSearchParams(location.search).has('mine'),
+  DATA = MINE ? 'mine/' : 'library/',
+  // whose score is counted: White's in the championship games, mine in my own
+  WHO = MINE ? 'Zack' : 'White',
+  VERDICT = MINE ? ['Lost', 'Drawn', 'Won'] : ['Black won', 'Drawn', 'White won'];
+
+// One game. res is 2 when White won, 1 for a draw, 0 when Black won; out is the same from the side of WHO.
 // Rows come from games.json, moves from moves.json, in the same order.
 const plain = (t) =>
   t
@@ -96,10 +103,15 @@ const plain = (t) =>
     .replace(/[\u0300-\u036f]/g, '');
 const surname = (n) =>
   ({ 'Ding Liren': 'Ding', 'Gukesh Dommaraju': 'Gukesh' })[n] || n.slice(n.lastIndexOf(' ') + 1);
-const VERDICT = ['Black won', 'Drawn', 'White won'];
 class Game {
   constructor(r, i) {
     this.i = i;
+    if (MINE) this.own(r);
+    else this.master(r);
+    this.out = this.white ? this.res : 2 - this.res;
+    this.checked = this.accW != null;
+  }
+  master(r) {
     let w, b;
     [this.id, this.event, this.match, this.round, w, b, this.res, this.how, this.name, this.fam, this.str] =
       r;
@@ -108,21 +120,42 @@ class Game {
     this.names = [surname(w), surname(b)];
     this.year = this.event.match(/\d{4}/)[0];
     this.pair = this.names.join('–');
+    this.title = this.names.join(' v ');
+    this.label = `${this.pair}, ${this.year}`;
+    this.where = `${this.event}, game ${this.round}`;
     this.white = true;
-    this.checked = this.accW != null;
+  }
+  own(r) {
+    let date, minutes, white;
+    [this.id, date, this.match, minutes, white, this.res, this.how, this.name, this.fam, this.str] = r;
+    [this.accW, this.accB] = r.slice(10);
+    this.white = !!white;
+    this.full = this.names = white ? ['Zack', 'Opponent'] : ['Opponent', 'Zack'];
+    this.year = date.slice(0, 4);
+    this.title = new Date(date).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    });
+    this.pair = this.title.replace(/^(\d+ \w{3})\w*/, '$1');
+    this.label = `${this.pair}, ${white ? 'White' : 'Black'}`;
+    this.where = `${this.title}, ${minutes}-minute game`;
   }
   get verdict() {
-    return this.res === 1 ? 'Drawn' : `${this.wins} won ${HOW[this.how]}`.trim();
+    const how = HOW[this.how] || '';
+    if (this.res === 1) return MINE ? `Drawn ${how}` : 'Drawn';
+    return `${this.wins} won ${how}`.trim();
   }
   get wins() {
-    return this.names[this.res === 2 ? 0 : 1];
+    return this.by(this.res === 2 ? 0 : 1);
   }
   get loses() {
-    return this.names[this.res === 2 ? 1 : 0];
+    return this.by(this.res === 2 ? 1 : 0);
   }
   // the player who made half-move i
   by(i) {
-    return this.names[i % 2];
+    return this.names[i % 2].replace('Opponent', 'The opponent');
   }
   // chances of whoever made half-move i, after p half-moves
   chance(p, i) {
@@ -190,7 +223,16 @@ function nameMove(g, i, f, t) {
   const m = c.move({ from: sqn(f), to: sqn(t), promotion: 'q' });
   return m && numbered(i, m.san);
 }
-const HOW = { mate: 'by checkmate', stalemate: 'by stalemate', '': '' };
+const HOW = {
+  mate: 'by checkmate',
+  stalemate: 'by stalemate',
+  resigned: 'by resignation',
+  time: 'on time',
+  left: 'when the other player left',
+  repetition: 'by repetition',
+  agreed: 'by agreement',
+  material: 'with too little left to mate',
+};
 let G = [],
   BY = {},
   WALK = null;
@@ -285,11 +327,11 @@ const row = (g, extra) =>
   el(
     'button',
     { className: 'gr', onclick: () => openGame(g.id) },
-    resDot(g.res),
+    resDot(g.out),
     el(
       'span',
       { className: 'gr-t' },
-      el('b', { textContent: `${g.pair}, ${g.year}` }),
+      el('b', { textContent: g.label }),
       el('span', { textContent: extra || g.name }),
     ),
     g.quality
@@ -304,7 +346,11 @@ const bar = (w, d, l) => {
   const n = w + d + l || 1;
   return el(
     'span',
-    { className: 'wdl', role: 'img', 'aria-label': `White won ${w}, ${d} drawn, Black won ${l}` },
+    {
+      className: 'wdl',
+      role: 'img',
+      'aria-label': `${VERDICT[2]} ${w}, ${d} drawn, ${VERDICT[0].toLowerCase()} ${l}`,
+    },
     ...[
       [w, 'r2'],
       [d, 'r1'],
@@ -312,7 +358,7 @@ const bar = (w, d, l) => {
     ].map(([x, c]) => el('span', { className: c, style: `width:${(x / n) * 100}%` })),
   );
 };
-const score = (a) => (a.length ? a.reduce((s, g) => s + g.res / 2, 0) / a.length : 0),
+const score = (a) => (a.length ? a.reduce((s, g) => s + g.out / 2, 0) / a.length : 0),
   pc = (x) => Math.round(x * 100) + '%';
 
 // Notes, stars and rescued positions are kept in this browser.

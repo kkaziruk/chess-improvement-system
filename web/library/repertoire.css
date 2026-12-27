@@ -261,28 +261,6 @@ button.rp-mv:hover {
   background: var(--act);
   color: var(--on);
 }
-/* seven section names have to fit */
-@media (min-width: 861px) and (max-width: 1180px) {
-  nav {
-    gap: 0;
-  }
-  nav a {
-    padding: 8px 8px;
-    font-size: 14px;
-  }
-}
-@media (min-width: 701px) and (max-width: 860px) {
-  nav a {
-    padding: 8px 5px;
-    font-size: 13px;
-  }
-}
-@media (max-width: 700px) {
-  header nav a {
-    padding: 8px 4px;
-    font-size: 13px;
-  }
-}
 @media (max-width: 520px) {
   .rp-pick {
     grid-template-columns: minmax(0, 1fr);
@@ -291,17 +269,5 @@ button.rp-mv:hover {
   .rp-mv {
     grid-template-columns: 54px minmax(0, 1fr) auto 38px;
     gap: 8px;
-  }
-}
-@media (min-width: 701px) and (max-width: 780px) {
-  body > header nav a {
-    padding: 8px 2px;
-    font-size: 12px;
-  }
-}
-@media (max-width: 380px) {
-  header nav a {
-    padding: 8px 3px;
-    font-size: 12px;
   }
 }

@@ -3,131 +3,171 @@
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="vendor/pieces/wN.svg" />
-    <title>Chess Improvement System</title>
+    <title>Lekochess</title>
     <meta
       name="description"
-      content="My chess improvement system. It finds the habits that cost me points in my own games, then trains them: explain your plan, Stockfish tries to break it, and a coach asks what you missed."
+      content="My chess training site. It finds the habits that cost me points in my own games, then trains them: explain your plan, Stockfish tries to break it, and a coach asks what you missed."
     />
-    <meta property="og:title" content="Chess Improvement System" />
+    <meta property="og:title" content="Lekochess" />
     <meta
       property="og:description"
-      content="Explain your plan. Stockfish tries to break it, and a coach asks what you missed."
+      content="My chess training site: my games checked with Stockfish, and a board where you explain your plan before you see the answer."
     />
     <meta property="og:image" content="https://kkaziruk.github.io/chess-improvement-system/share.png" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <script src="look.js"></script>
     <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="shell.css" />
     <link rel="stylesheet" href="home.css" />
-    <link rel="stylesheet" href="site-bar.css" />
   </head>
   <body>
     <header>
-      <div class="site" role="navigation" aria-label="Site">
-        <a href="./" aria-label="Home" aria-current="page"><img src="vendor/pieces/wN.svg" alt="" /></a>
-        <a href="board.html">Planning board</a>
-        <a href="games.html">Games</a>
-      </div>
-      <nav aria-label="More">
-        <a href="https://github.com/kkaziruk/chess-improvement-system">Code</a
+      <a class="brand" href="#home"><img src="vendor/pieces/wN.svg" alt="" />Lekochess</a>
+      <nav id="main" aria-label="Main"></nav>
+      <span class="hd"
+        ><a class="code" href="https://github.com/kkaziruk/chess-improvement-system">Code</a
+        ><span data-music="calm"></span
         ><span class="looks" role="group" aria-label="Colours"
           ><button data-v="stone" aria-label="Stone and ink blue" title="Stone and ink blue"><i></i></button
           ><button data-v="espresso" aria-label="Espresso and cream" title="Espresso and cream">
-            <i></i></button
-        ></span>
-      </nav>
+            <i></i></button></span
+      ></span>
     </header>
-    <main>
-      <section class="hero">
-        <div class="say">
-          <h1>This is my chess improvement system.</h1>
+    <nav id="sub" aria-label="In this section"></nav>
+    <div id="stage">
+      <main id="page"></main>
+    </div>
+
+    <template id="t-home">
+      <div class="in">
+        <div class="hello">
+          <h1>This is my chess training site.</h1>
           <p>
             It goes through my games, finds the habits that cost me points, and turns them into positions to
             train on.
           </p>
+        </div>
+        <div class="three" id="cards"></div>
+        <section class="band">
+          <a href="#findings"
+            ><b>55%</b
+            ><span
+              >is what I score when I am winning with under a minute left. My opponents score 71%.</span
+            ></a
+          >
+          <a href="#findings"
+            ><b>34%</b
+            ><span>is what I score after spending my time too early. Our ratings predict 47%.</span></a
+          >
+          <a class="next" href="#findings">What it found in 3,110 of my games</a>
+        </section>
+      </div>
+      <section class="hero">
+        <div class="say">
+          <h2>Explain your plan first</h2>
           <p>
-            You get a position with no hints and explain your plan, out loud or typed. Stockfish tries to
-            break it, and a coach asks what you missed.
+            On the planning board you get a position with no hints. Say or type your plan. Stockfish tries to
+            break it, and a coach asks what you missed before showing the answer.
           </p>
-          <div class="go">
-            <a class="main" href="board.html">Try a position</a><a href="#found">What it found in my games</a>
-          </div>
+          <a class="go" href="#board">Try a position</a>
         </div>
         <figure class="demo">
           <div id="demo-board"></div>
           <figcaption>
-            <p class="from" id="demo-from">Rubinstein v Salwe, 1908. White to move.</p>
+            <p class="from">Rubinstein v Salwe, 1908. White to move.</p>
             <p id="demo-say"></p>
             <button id="demo-play" aria-label="Pause the example">Pause</button>
           </figcaption>
         </figure>
       </section>
-      <section class="found" id="found">
-        <h2>What it found in my games</h2>
-        <p class="lead">I ran it on 3,110 of my own games. Two habits hold up.</p>
+      <div class="in maps">
+        <a href="#map"
+          ><img src="mine/map.jpg" alt="" width="1200" height="698" loading="lazy" />
+          <h2>My games</h2>
+          <span
+            >3,110 of them, from September 2025 on, each move checked with Stockfish. Search them, or zoom in
+            on an opening.</span
+          ></a
+        >
+        <a href="#champions"
+          ><img src="library/map.jpg" alt="" width="1200" height="698" loading="lazy" />
+          <h2>Every World Championship game</h2>
+          <span>1,158 games from 1886 to 2024, checked the same way.</span></a
+        >
+      </div>
+      <footer class="in" id="about">
+        Everything runs in your browser, and what you write stays there. Engine:
+        <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js 19</a>,
+        <a href="vendor/stockfish/Copying.txt">GPLv3</a>. Pieces by Colin M.L. Burnett, GPLv2+. Rules by
+        <a href="https://github.com/jhlywa/chess.js">chess.js</a>. Font:
+        <a href="fonts/OFL-source-serif-4.txt">Source Serif 4</a>. Opening names from
+        <a href="https://github.com/lichess-org/chess-openings">lichess-org/chess-openings</a> (CC0).
+        <a href="music/credits.txt">Music credits</a>.
+      </footer>
+    </template>
+
+    <template id="t-findings">
+      <article class="in text">
+        <h1>What it found in my games</h1>
+        <p class="lead">
+          I ran it on 3,110 of my chess.com games. The patterns use my blitz games since June 2026, with my
+          earlier games as a check. Two habits hold up in both.
+        </p>
         <div class="habits">
-          <article>
-            <h3>I lose won games on the clock</h3>
+          <section>
+            <h2>I lose won games on the clock</h2>
             <div class="vs" role="img" aria-label="I score 55 percent, my opponents score 71 percent">
               <b style="--v: 55%">55%<span>me</span></b
               ><i style="--v: 71%">71%<span>my opponents</span></i>
             </div>
             <p>
-              Score from a clearly winning position with under a minute left. With more time, there is no gap.
+              Score from a clearly winning position with under a minute left, over 345 games. With a minute or
+              more the gap is gone: I score 75% and they score 73%. So the trouble is the clock, not the
+              technique.
             </p>
-          </article>
-          <article>
-            <h3>I spend my time too early</h3>
+            <a href="#again">Try to win the ones I let slip</a>
+          </section>
+          <section>
+            <h2>I spend my time too early</h2>
             <div class="vs" role="img" aria-label="I score 34 percent, our ratings predict 47 percent">
               <b style="--v: 34%">34%<span>me</span></b
               ><i style="--v: 47%">47%<span>expected</span></i>
             </div>
             <p>
-              Score when I use 30 seconds more than my opponent on moves 11 to 25, against what our ratings
-              predict.
+              Score when I use at least 30 seconds more than my opponent on moves 11 to 25, over 434 games,
+              against what our ratings predict. It may well be one habit: the time is missing at the end.
             </p>
-          </article>
+          </section>
+        </div>
+        <div class="habits">
+          <section>
+            <h2>What I am not sure of</h2>
+            <p>
+              The Ruy Lopez as Black scores 25% over 63 games, against 47% expected. It is the only one of 25
+              opening groups that is clearly below, so it is a place to look, not a conclusion.
+            </p>
+            <p>The first game after a break scores a little low, 43% against 47%.</p>
+          </section>
+          <section>
+            <h2>What turned out to be nothing</h2>
+            <p>
+              Keeping the only d-pawn looked like a strength. Measured from move 13 it disappears, so it is
+              probably a result of playing well, not a cause.
+            </p>
+            <p>The Caro-Kann scores about what it should.</p>
+          </section>
         </div>
         <p>
           <a href="https://github.com/kkaziruk/chess-improvement-system/blob/main/docs/findings.md"
-            >The full findings</a
+            >All nine patterns, with the exact definitions</a
           >
-          also cover what I’m not sure of, and what turned out to be nothing.
         </p>
-      </section>
-      <section class="library">
-        <div>
-          <h2>Every World Championship game</h2>
-          <p>
-            All 1,158 games from 1886 to 2024, each move checked with Stockfish. Fly through a map of the
-            openings, or look one up in the explorer.
-          </p>
-          <p>
-            There is a new position to solve every day, and you can take over
-            <a href="games.html#again">winning positions that slipped away</a>
-            and try to win them against Stockfish.
-          </p>
-          <p class="go"><a class="main" href="games.html">Open the games</a></p>
-        </div>
-        <a class="shot" href="games.html" tabindex="-1" aria-hidden="true"
-          ><img src="library/map.jpg" alt="" width="1200" height="698" loading="lazy"
-        /></a>
-      </section>
-      <section class="pick">
-        <h2>Ten positions to plan</h2>
-        <p class="lead">Ten master games, each stopped just before the plan was played.</p>
-        <div id="positions"></div>
-      </section>
-    </main>
-    <footer id="credits">
-      Everything runs in your browser, and what you write stays there. Engine:
-      <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js 19</a>,
-      <a href="vendor/stockfish/Copying.txt">GPLv3</a>. Pieces by Colin M.L. Burnett, GPLv2+. Rules by
-      <a href="https://github.com/jhlywa/chess.js">chess.js</a>. Font:
-      <a href="fonts/OFL-figtree.txt">Figtree</a>. Opening names from
-      <a href="https://github.com/lichess-org/chess-openings">lichess-org/chess-openings</a> (CC0).
-      <a href="music/credits.txt">Music credits</a>.
-    </footer>
+      </article>
+    </template>
+
+    <script src="music/music.js"></script>
     <script src="vendor/chess.js"></script>
     <script src="home.js"></script>
+    <script src="shell.js"></script>
   </body>
 </html>

@@ -75,3 +75,63 @@ test('the walk points at the moves it talks about', () => {
       assert.ok(`${x.title} ${x.text}`.includes(m), `${x.id}: ${m} is not mentioned`);
     }
 });
+
+// My own games are published without the people I played, our ratings, the clock times or the game numbers.
+const mine = (n) => JSON.parse(fs.readFileSync(path.join(__dirname, '../web/mine', n), 'utf8'));
+
+test('my games hold only what they are meant to', () => {
+  const games = mine('games.json'),
+    plays = mine('moves.json'),
+    letters = mine('labels.json');
+  assert.equal(games.length, 3110);
+  assert.equal(plays.length, games.length);
+  const opening = /^[A-Za-zéüöäñ0-9 '’.,:()/&-]+$/;
+  games.forEach((r, i) => {
+    assert.equal(r.length, 12);
+    const [id, date, month, minutes, white, res, how, name, fam, shape, w, b] = r,
+      n = plays[i][1].split(' ').length;
+    assert.equal(id, `z-${i + 1}`);
+    assert.match(date, /^202[56]-\d\d-\d\d$/);
+    assert.match(month, /^[A-Z][a-z]+ 202[56]$/);
+    assert.ok([3, 5, 10, 15, 30].includes(minutes) && [0, 1].includes(white) && [0, 1, 2].includes(res));
+    assert.match(how, /^(mate|resigned|time|left|repetition|agreed|stalemate|material)$/);
+    for (const t of [name, fam, shape]) assert.match(t, opening);
+    assert.ok(w <= 100 && b <= 100);
+    assert.equal(plays[i].length, 4);
+    assert.equal(plays[i][0].length, 2 * n);
+    assert.equal(plays[i][2].length, n + 1);
+    assert.equal(plays[i][3].length, 2 * n);
+    assert.equal(letters[id].length, n);
+  });
+});
+
+test('nothing in my files leads back to a game on chess.com', () => {
+  // moves.json is coded text, and its lengths are checked above
+  const files = fs.readdirSync(path.join(__dirname, '../web/mine')).sort();
+  assert.deepEqual(files, ['games.json', 'labels.json', 'map.jpg', 'moves.json', 'rescue.json', 'walk.json']);
+  for (const f of ['games.json', 'labels.json', 'rescue.json', 'walk.json'])
+    assert.ok(!/\d{9,}|https?:|chess\.com|@/.test(JSON.stringify(mine(f))), f);
+});
+
+test('my moments match the games they come from', () => {
+  const games = mine('games.json'),
+    plays = mine('moves.json');
+  const at = (id, ply) => {
+    const c = new Chess(),
+      i = +id.slice(2) - 1;
+    for (const m of plays[i][1].split(' ').slice(0, ply)) assert.ok(c.move(m), `${id}: ${m}`);
+    return [c, games[i]];
+  };
+  const slips = mine('rescue.json');
+  assert.equal(slips.length, 40);
+  for (const [id, ply, , fen] of slips) {
+    const [c, g] = at(id, ply - 1);
+    assert.equal(place(c.fen()), place(fen), id);
+    assert.equal(c.turn() === 'w', !!g[4], id);
+  }
+  for (const room of mine('walk.json'))
+    for (const x of room.items) {
+      const [, g] = at(x.id, x.ply);
+      assert.equal(g[5], g[4] ? 2 : 0, x.id);
+    }
+});

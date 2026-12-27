@@ -1,4 +1,5 @@
-// The explorer: the opening tree of every World Championship game. The bar for accuracy can be raised.
+// The explorer: the opening tree of all the games. The bar for accuracy can be raised.
+// In my own games the side you look from is the colour I had.
 {
   let line = [],
     side = 'w',
@@ -14,7 +15,7 @@
     for (const m of line) put(b, m.f, m.t, m.p);
     return b;
   };
-  const okay = (g) => cut < 75 || g.quality >= cut;
+  const okay = (g) => (cut < 75 || g.quality >= cut) && (!MINE || g.white === (side === 'w'));
   function index() {
     idx = new Map();
     for (const g of G) {
@@ -107,23 +108,23 @@
             ? tf[0]
             : 'Many openings';
     const C = [0, 0, 0];
-    cur.forEach(([g]) => C[g.res]++);
+    cur.forEach(([g]) => C[g.out]++);
     $('ex-sum').replaceChildren(
       ...(tot
         ? [
             el('b', { textContent: `${tot.toLocaleString()} game${tot === 1 ? '' : 's'}` }),
-            `, ${flip ? 'Black' : 'White'} scores ${pc(mine(cur.map((x) => x[0])))}`,
+            `, ${MINE ? 'Zack' : flip ? 'Black' : 'White'} scores ${pc(mine(cur.map((x) => x[0])))}`,
           ]
         : [
             cut >= 75
               ? 'No game of this quality reached this position. Lower the bar below, or step back.'
-              : 'No World Championship game had this position. Step back to return to the games.',
+              : `No ${MINE ? `game of mine as ${flip ? 'Black' : 'White'}` : 'World Championship game'} had this position. Step back to return to the games.`,
           ]),
     );
     $('ex-moves').replaceChildren(
       ...R.slice(0, more ? 14 : 5).map((r) => {
         const w = [0, 0, 0];
-        r.a.forEach((g) => w[g.res]++);
+        r.a.forEach((g) => w[g.out]++);
         const e = r.ev.length
             ? Math.min(98, Math.max(2, r.ev.sort((a, b) => a - b)[r.ev.length >> 1]))
             : null,
@@ -154,7 +155,7 @@
           bar(w[2], w[1], w[0]),
           el('span', {
             className: 'mono s',
-            title: 'Score of the side at the bottom',
+            title: MINE ? 'My score' : 'Score of the side at the bottom',
             textContent: pc(mine(r.a)),
           }),
           el('span', {
@@ -264,7 +265,7 @@
       return (idx.get(keyOf(b, black)) || []).map((x) => [G[x >> 7], x & 127]);
     },
     goto(g, p) {
-      side = 'w';
+      side = g.white ? 'w' : 'b';
       for (const c of $('ex-side').children) c.setAttribute('aria-pressed', c.dataset.v === side);
       line = [];
       for (let i = 0; i < p; i++) line.push({ f: g.from(i), t: g.to(i), p: g.promo(i), san: g.san[i] });

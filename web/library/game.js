@@ -6,7 +6,9 @@
     tab = 'game',
     flip = false,
     back = 'map';
-  const say = (i) => numbered(i, g.san[i]);
+  const say = (i) => numbered(i, g.san[i]),
+    // the player's name in the middle of a sentence
+    mid = (i) => g.by(i).replace('The ', 'the ');
   // Move labels: one letter per half-move for each checked game, from labels.json. They are our own reading, not Chess.com's.
   const LB = {
       '!': ['Brilliant', '!!'],
@@ -48,7 +50,7 @@
     for (const m of document.querySelectorAll('#g-turns .tn')) {
       const i = +m.dataset.i,
         k = label(i);
-      if ('imxb'.includes(k)) m.textContent = `${LB[k][0]} by ${g.by(i)}`;
+      if ('imxb'.includes(k)) m.textContent = `${LB[k][0]} by ${mid(i)}`;
     }
     for (const m of $('g-list').children) {
       const k = label(+m.dataset.p - 1);
@@ -241,13 +243,13 @@
       if (g !== x) {
         stop();
         g = x;
-        flip = false;
+        flip = !g.white;
         p = 0;
         tab = 'game';
         graph();
-        $('g-title').textContent = `${g.names[0]} v ${g.names[1]}`;
-        $('g-open').textContent = g.name;
-        $('g-sub').textContent = `${g.event}, game ${g.round}. ${g.verdict}.`;
+        $('g-title').textContent = MINE ? g.name : g.title;
+        $('g-open').textContent = MINE ? '' : g.name;
+        $('g-sub').textContent = `${g.where}. ${g.verdict}.`;
         const T = turns();
         $('g-turns').replaceChildren(
           ...T.map(([i, d]) =>
@@ -264,7 +266,7 @@
               el('span', {
                 className: 'tn',
                 'data-i': i,
-                textContent: `Mistake by ${g.by(i)}`,
+                textContent: `Mistake by ${mid(i)}`,
               }),
               el('span', { className: 'mono', textContent: `${g.chance(i, i)}% → ${g.chance(i + 1, i)}%` }),
             ),
@@ -291,7 +293,7 @@
       }
       tally();
       if (!labels)
-        grab('library/labels.json')
+        grab(DATA + 'labels.json')
           .then((r) => {
             labels = r;
             tally();

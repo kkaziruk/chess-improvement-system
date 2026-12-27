@@ -18,27 +18,36 @@ const types = {
   '.mp3': 'audio/mpeg',
 };
 const shots = process.env.SHOTS;
-let server, browser, page;
+let server, browser, site, page;
 const errors = [];
 
 test.before(async () => {
   server = http.createServer((req, res) => {
-    const f = path.join(web, req.url === '/' ? 'board.html' : decodeURI(req.url.split('?')[0]));
+    const f = path.join(web, req.url === '/' ? 'index.html' : decodeURI(req.url.split('?')[0]));
     if (!f.startsWith(web) || !fs.existsSync(f)) return res.writeHead(404).end();
     res.writeHead(200, { 'content-type': types[path.extname(f)] || 'text/plain' });
     fs.createReadStream(f).pipe(res);
   });
   await new Promise((r) => server.listen(0, r));
   browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
-  page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
-  page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(`http://localhost:${server.address().port}/`);
+  site = await browser.newPage({ viewport: { width: 1200, height: 900 } });
+  site.on('pageerror', (e) => errors.push(e.message));
+  await open('board');
 });
 test.after(async () => {
   await browser?.close();
   server?.close();
 });
-const shot = (name) => (shots ? page.screenshot({ path: path.join(shots, name + '.png') }) : null);
+// Goes to an address of the site. `page` is then the frame that shows it, or the site itself.
+async function open(address) {
+  const root = `http://localhost:${server.address().port}/`;
+  await site.goto(root + '#' + address);
+  await site.waitForSelector('#main a[aria-current]');
+  const frame = await site.$('#stage iframe:not([hidden])');
+  page = frame ? await frame.contentFrame() : site;
+  if (frame) await page.waitForLoadState();
+}
+const shot = (name) => (shots ? site.screenshot({ path: path.join(shots, name + '.png') }) : null);
 const text = (sel) => page.locator(sel).innerText();
 const drag = async (from, to) => {
   await page.click(`[data-s=${from}]`);
@@ -81,12 +90,12 @@ test('work survives a reload', async () => {
   await page.click('.tabs >> text=Summary');
   await page.fill('#takeaway', 'Check captures first');
   await page.waitForFunction(() => document.querySelector('#take-state').textContent === 'Lesson saved');
-  await page.reload();
-  await page.click('#tab-notebook');
+  await site.reload();
+  await open('memory');
   await page.waitForSelector('.entry');
   assert.match(await text('#view-notebook'), /Check captures first/);
   await shot('memory');
-  await page.click('#tab-board');
+  await open('board');
 });
 
 test('a good plan shown on the board holds up, from Black’s side too', async () => {
@@ -108,45 +117,76 @@ test('the position can be played out against the engine', async () => {
   assert.match(await text('#playout'), /You started at/);
 });
 
-test('the landing page leads to the position you pick', async () => {
-  const root = `http://localhost:${server.address().port}/`;
-  await page.goto(root + 'index.html');
-  await page.waitForSelector('#positions a');
-  assert.equal(await page.locator('#positions a').count(), 10);
-  assert.equal(await page.locator('.hero .main').getAttribute('href'), 'board.html');
-  await page.click('#positions a:nth-child(9)');
-  await page.waitForFunction(() => /You are White/.test(document.querySelector('#turn')?.textContent));
-  assert.match(await page.getAttribute('#board', 'aria-label'), /r3k2r\/pp1qn1pp/);
+test('home leads to a plan, a position a day and a game that got away', async () => {
+  await open('home');
+  await page.waitForSelector('#cards .card');
+  assert.equal(await page.locator('#cards .card').count(), 3);
+  await page.click('#cards .card:nth-child(3)');
+  await site.waitForURL(/#again-z-\d+$/);
+  const mine = site.frameLocator('iframe[title="Ones that got away"]');
+  await mine.locator('button:text-is("Take over")').waitFor();
+  assert.match(await mine.locator('.idea').innerText(), /Zack was (White|Black)/);
 });
 
-test('the games library: map, search, explorer, a game and the day', async () => {
-  const root = `http://localhost:${server.address().port}/`;
-  await page.goto(root + 'games.html');
+test('my games: map, search, explorer and a game', async () => {
+  await open('map');
+  await page.waitForSelector('#app:not([hidden])', { timeout: 30000 });
+  await page.fill('#map-q', 'caro-kann won');
+  await page.waitForSelector('#map-panel:not([hidden])');
+  assert.match(await text('#map-panel'), /All won\./);
+  await open('explorer');
+  await page.waitForSelector('#ex-moves .mv');
+  const count = async () => +(await text('#ex-sum b')).replace(/\D/g, '');
+  const white = await count();
+  await page.click('#ex-side [data-v=b]');
+  assert.equal(white + (await count()), 3110);
+  await open('walk');
+  await page.click('#wk-open');
+  await site.waitForURL(/#game-z-\d+-\d+$/);
+  assert.match(await text('#g-sub'), /-minute game\. Zack won/);
+  assert.equal(await site.locator('#main [aria-current]').innerText(), 'Games');
+  await site.goBack();
+  await page.waitForSelector('#view-walk:not([hidden])');
+});
+
+test('the World Championship games: search, explorer, a game, the day and the matches', async () => {
+  await open('champions');
   await page.waitForSelector('#app:not([hidden])', { timeout: 30000 });
   await page.fill('#map-q', 'kasparov won');
   await page.waitForSelector('#map-panel:not([hidden])');
   assert.match(await text('#map-panel'), /Kasparov/);
-  await page.goto(root + 'games.html#explorer');
+  await open('champions-explorer');
   await page.waitForSelector('#ex-moves .mv');
   assert.match(await text('#ex-sum'), /1,158/);
   await page.click('#ex-moves .mv');
   assert.match(await text('#ex-turn'), /Black to move/);
-  await page.goto(root + 'games.html#game-1972-6');
+  await open('game-1972-6');
   await page.waitForFunction(() => /Fischer v Spassky/.test(document.querySelector('#g-title').textContent));
   assert.match(await text('#g-sub'), /1972, game 6\. Fischer won/);
-  await page.fill('#g-note', 'The Tartakower').catch(async () => {
-    await page.click('#gt-notes');
-    await page.fill('#g-note', 'The Tartakower');
-  });
-  await page.goto(root + 'games.html#today');
+  await page.click('#gt-notes');
+  await page.fill('#g-note', 'The Tartakower');
+  await open('today');
   await page.click('button:text-is("Show me")');
   await page.waitForSelector('#dy-side button:text-is("Open the game")');
-  await page.goto(root + 'games.html#matches');
+  await open('matches');
   await page.waitForSelector('.rv-score');
 });
 
+test('addresses from before the site had one frame around it still work', async () => {
+  const root = `http://localhost:${server.address().port}/`;
+  for (const [old, now] of [
+    ['games.html', '#champions'],
+    ['games.html#game-1972-6', '#game-1972-6'],
+    ['games.html#again', '#champions-again'],
+    ['board.html', '#board'],
+  ]) {
+    await site.goto(root + old);
+    await site.waitForURL(root + now);
+  }
+});
+
 test('a slipped win can be taken over against the engine', async () => {
-  await page.goto(`http://localhost:${server.address().port}/games.html#again`);
+  await open('champions-again');
   await page.click('button:text-is("Take over")');
   await page.waitForFunction(() => document.querySelector('#ag-turn').textContent === 'Your move', null, {
     timeout: 40000,
