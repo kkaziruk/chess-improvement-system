@@ -14,6 +14,8 @@ const types = {
   '.json': 'application/json',
   '.svg': 'image/svg+xml',
   '.wasm': 'application/wasm',
+  '.woff2': 'font/woff2',
+  '.mp3': 'audio/mpeg',
 };
 const shots = process.env.SHOTS;
 let server, browser, page;
@@ -29,7 +31,6 @@ test.before(async () => {
   await new Promise((r) => server.listen(0, r));
   browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
-  await page.route(/fonts\.g/, (r) => r.abort());
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(`http://localhost:${server.address().port}/`);
 });
@@ -94,7 +95,7 @@ test('a good plan shown on the board holds up, from Black’s side too', async (
   await drag('d8', 'd7');
   await page.click('#commit');
   await page.waitForSelector('#result:not([hidden]) .verdict, #talk:not([hidden])', { timeout: 60000 });
-  assert.match(await text('.verdict'), /sound first move/);
+  assert.match(await text('.verdict'), /^Qd7 holds up/);
 });
 
 test('the position can be played out against the engine', async () => {

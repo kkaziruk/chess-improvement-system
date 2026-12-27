@@ -161,19 +161,26 @@
   };
   function drawArrows(tmp) {
     const list = [...(S.arrows[key()] || [])];
+    let test;
     if (tmp) list.push(tmp);
+    // after the verdict, the starting board shows the first tested move
+    if (S.phase === 'done' && !S.out && !key() && S.a?.steps?.[0]) {
+      const m = new Chess(P().fen).move(S.a.steps[0].move);
+      if (m && !list.includes(m.from + m.to)) list.push((test = m.from + m.to));
+    }
     $('arrows').innerHTML = list
       .map((a) => {
         const [x1, y1] = xy(a.slice(0, 2)),
           [x2, y2] = xy(a.slice(2, 4));
         if (x1 === x2 && y1 === y2)
-          return `<circle cx="${x1}" cy="${y1}" r=".44" fill="none" stroke="#e07a1f" stroke-width=".08"/>`;
+          return `<circle cx="${x1}" cy="${y1}" r=".44" fill="none" style="stroke:var(--arrow)" stroke-width=".08"/>`;
         const L = Math.hypot(x2 - x1, y2 - y1),
           ux = (x2 - x1) / L,
           uy = (y2 - y1) / L,
           bx = x2 - ux * 0.38,
           by = y2 - uy * 0.38;
-        return `<g opacity=".88" fill="#e07a1f" stroke="none"><path d="M${x1 + ux * 0.3} ${y1 + uy * 0.3}L${bx} ${by}" stroke="#e07a1f" stroke-width=".15"/><path d="M${x2} ${y2}L${bx - uy * 0.24} ${by + ux * 0.24}L${bx + uy * 0.24} ${by - ux * 0.24}z"/></g>`;
+        const col = a === test ? 'var(--act)' : 'var(--arrow)';
+        return `<g opacity=".88" style="fill:${col}" stroke="none"><path d="M${x1 + ux * 0.3} ${y1 + uy * 0.3}L${bx} ${by}" style="stroke:${col}" stroke-width=".15"/><path d="M${x2} ${y2}L${bx - uy * 0.24} ${by + ux * 0.24}L${bx + uy * 0.24} ${by - ux * 0.24}z"/></g>`;
       })
       .join('');
   }
@@ -379,11 +386,15 @@
             : [
                 el('span', {
                   className: 'sub',
-                  textContent: 'Start position. Play moves here to show your answer.',
+                  textContent: 'Start position',
                 }),
               ]),
         ),
       );
+      return;
+    }
+    if (S.lines.length === 1 && !S.lines[0].length) {
+      box.replaceChildren();
       return;
     }
     box.replaceChildren(
@@ -393,7 +404,7 @@
           d.append(
             el('span', {
               className: 'sub',
-              textContent: k === S.cur ? 'Moves you play appear here.' : 'Empty line',
+              textContent: 'No moves yet',
             }),
           );
         l.forEach((m, i) =>
@@ -517,6 +528,7 @@
   // ---------- speech ----------
   let micFor = null;
   function micUI() {
+    window.siteMusic?.hold(!!micFor);
     document.querySelectorAll('.mic').forEach((b) => {
       const on = micFor === b.dataset.for;
       b.classList.toggle('on', on);
@@ -1069,6 +1081,11 @@
       .querySelectorAll('.san')
       .forEach((b) => b.classList.toggle('at', !!S.view && S.view.moves === b._l && S.view.ply === b._i));
   }
+  // the move the verdict is about: the one that fails, or else the first one
+  const tested = (a) => {
+    const k = a.steps.find((s) => s.status === 'breaks') || a.steps[0];
+    return k?.line?.length ? k : null;
+  };
   const TABS = {
     summary: 'Summary',
     mine: 'My analysis',
@@ -1113,14 +1130,16 @@
     box.replaceChildren(el('p', { className: 'verdict v-' + a.verdict.c, textContent: a.verdict.t }), bar);
     if (S.tab === 'mine') box.append(...mine());
     if (S.tab === 'summary') {
+      const k = tested(a);
+      if (k) box.append(sanRow('', k.cp ?? null, k.line, `${k.move} against the best replies`));
       if (c?.summary) box.append(para('p', String(c.summary), a));
       if (!c)
         box.append(
           el('p', {
             textContent:
               a.err?.code === 'not_granted'
-                ? 'You turned off Claude for this page, so there is only the Stockfish test below, without an explanation.'
-                : 'The written explanation isn’t available right now. The Stockfish test below still applies.',
+                ? 'You turned off Claude for this page, so there is only the Stockfish test, without an explanation.'
+                : 'The written explanation isn’t available right now. The Stockfish test still applies.',
           }),
         );
       const says = { better: 1, equal: 0, worse: -1 }[a.assessment],
@@ -1537,7 +1556,6 @@
     if (tk) drawTalk();
     $('result').hidden = !d || !!S.out;
     $('after').hidden = !d || !!S.out;
-    $('board-hint').hidden = d || tk;
     $('note-box').hidden = d || tk;
     $('playout').hidden = !S.out;
     if (d && !S.out) {

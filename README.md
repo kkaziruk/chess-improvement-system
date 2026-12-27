@@ -122,4 +122,4 @@ python -m pytest tests   # structures, statistics, and the whole pipeline on mad
 
 ## Licence
 
-GPL-3.0-or-later, because the page ships [Stockfish.js](https://github.com/nmrugg/stockfish.js) 19 (GPLv3). Chess pieces by Colin M.L. Burnett (GPLv2+). Rules by [chess.js](https://github.com/jhlywa/chess.js) 0.10.3 (BSD-2-Clause). The licence texts are in `web/vendor/`.
+GPL-3.0-or-later, because the page ships [Stockfish.js](https://github.com/nmrugg/stockfish.js) 19 (GPLv3). Chess pieces by Colin M.L. Burnett (GPLv2+). Rules by [chess.js](https://github.com/jhlywa/chess.js) 0.10.3 (BSD-2-Clause). The licence texts are in `web/vendor/`. The font is [Figtree](web/fonts/OFL-figtree.txt) (OFL), and the music is all CC0, [credited here](web/music/credits.txt).

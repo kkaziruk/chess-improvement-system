@@ -59,7 +59,7 @@ function verdict(a) {
   if (weak) return { t: 'It holds, but you relied on a weak reply', c: 'warn' };
   if (st.some((s) => s.status === 'costly')) return { t: 'Playable, but it gives something away', c: 'warn' };
   if (a.own.length < 2 && !a.checks.some((k) => k.line.length > 2))
-    return { t: 'A sound first move, but not yet a full plan', c: 'warn' };
+    return { t: `${st[0]?.move || a.checks[0].line[0]} holds up. No other move was tested`, c: 'warn' };
   return { t: 'It holds up against best defence', c: 'good' };
 }
 // Questions are only asked about flaws that matter: a move that loses about 12% or more winning chances, a line that

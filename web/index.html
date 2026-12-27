@@ -9,24 +9,28 @@
       content="Explain your plan in a chess middlegame. Stockfish tests it against the strongest replies, and a coach asks questions before showing the answer."
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap"
-    />
+    <script src="look.js"></script>
     <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="site-bar.css" />
   </head>
   <body>
     <header>
-      <h1>Planning board</h1>
+      <div class="site" role="navigation" aria-label="Site"><h1>Planning board</h1></div>
       <nav aria-label="Sections">
         <button id="tab-board" aria-pressed="true">Board</button
-        ><button id="tab-notebook" aria-pressed="false">Memory bank</button>
+        ><button id="tab-notebook" aria-pressed="false">Memory bank</button><span data-music="calm"></span
+        ><span class="looks" role="group" aria-label="Colors"
+          ><button data-v="stone" aria-label="Stone and ink blue" title="Stone and ink blue">
+            <i style="background: #2f4a6d"></i></button
+          ><button data-v="espresso" aria-label="Espresso and cream" title="Espresso and cream">
+            <i style="background: #7a5438"></i></button
+        ></span>
       </nav>
     </header>
     <main id="view-board">
       <div class="strip" id="strip" role="group" aria-label="Positions"></div>
       <section class="left" aria-label="Chess board">
-        <p id="turn"></p>
+        <p id="turn" role="status"></p>
         <div id="board" tabindex="0">
           <div id="squares"></div>
           <svg id="arrows" viewBox="0 0 8 8" aria-hidden="true"></svg>
@@ -38,20 +42,13 @@
           <button id="step-back" aria-label="Step back">‹</button>
           <button id="step-fwd" aria-label="Step forward">›</button>
           <button id="reset">Reset</button>
-          <button id="clear-arrows">Clear arrows</button>
+          <button id="clear-arrows" aria-label="Clear arrows">Clear</button>
         </div>
         <div id="lines"></div>
-        <p class="hint" id="board-hint">
-          Move for both sides to show the replies you expect. Drag with the right mouse button to draw an
-          arrow.
-        </p>
       </section>
       <section class="right">
         <div id="plan-panel">
           <h2>What is your plan?</h2>
-          <p class="sub">
-            Talk or type the way you would think in a game. Nothing is checked until you commit.
-          </p>
           <textarea id="plan" rows="7" aria-label="Your plan"></textarea>
           <p class="partial" id="partial-plan" aria-live="polite"></p>
           <div class="row">
@@ -63,12 +60,7 @@
         <div id="talk" hidden>
           <p class="sub" id="talk-intro"></p>
           <p id="talk-now" aria-live="polite"></p>
-          <textarea
-            id="answer"
-            rows="4"
-            aria-label="Your answer"
-            placeholder="Talk, type, or play moves on the board"
-          ></textarea>
+          <textarea id="answer" rows="4" aria-label="Your answer"></textarea>
           <p class="partial" id="partial-answer" aria-live="polite"></p>
           <div class="row">
             <button class="mic" id="mic-answer" data-for="answer" hidden>Speak</button
@@ -136,8 +128,10 @@
         href="vendor/stockfish/Copying.txt"
         >licence</a
       >). Pieces by Colin M.L. Burnett, GPLv2+. Rules by
-      <a href="https://github.com/jhlywa/chess.js">chess.js</a>.
+      <a href="https://github.com/jhlywa/chess.js">chess.js</a>. Font:
+      <a href="fonts/OFL-figtree.txt">Figtree</a>. <a href="music/credits.txt">Music credits</a>.
     </footer>
+    <script src="music/music.js"></script>
     <script src="vendor/chess.js"></script>
     <script src="engine.js"></script>
     <script src="coach.js"></script>
