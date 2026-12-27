@@ -217,6 +217,7 @@ h3 {
 }
 
 .found,
+.library,
 .pick,
 footer {
   max-width: 1172px;
@@ -269,6 +270,26 @@ footer {
   font-size: 15px;
   font-weight: 500;
 }
+.library {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px 56px;
+  align-items: center;
+}
+.library p {
+  max-width: 34em;
+}
+.library .main {
+  background: var(--act);
+  color: var(--on);
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
 #positions {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -304,6 +325,9 @@ footer {
   }
 }
 @media (max-width: 860px) {
+  .library {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .hero {
     grid-template-columns: minmax(0, 560px);
   }
@@ -322,6 +346,7 @@ footer {
   }
   .hero,
   .found,
+  .library,
   .pick,
   footer {
     padding-inline: 16px;

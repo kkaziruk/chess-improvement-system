@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="vendor/pieces/wN.svg" />
+    <title>World Championship games</title>
+    <meta
+      name="description"
+      content="Every World Championship game from 1886 to 2024, checked with Stockfish. A map of openings in space, an opening explorer, one moment a day to solve, and winning positions to win again."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script src="look.js"></script>
+    <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="library/library.css" />
+    <link rel="stylesheet" href="site-bar.css" />
+    <link rel="stylesheet" href="library/repertoire.css" />
+  </head>
+  <body>
+    <header>
+      <div class="site" role="navigation" aria-label="Site">
+        <a href="./" aria-label="Home"><img src="vendor/pieces/wN.svg" alt="" /></a>
+        <a href="board.html">Planning board</a>
+        <h1>Games</h1>
+      </div>
+      <nav aria-label="Sections">
+        <a id="nav-map" href="#map">Map</a><a id="nav-today" href="#today">Today</a
+        ><a id="nav-explorer" href="#explorer">Explorer</a
+        ><a id="nav-repertoire" href="#repertoire">Repertoire</a><a id="nav-walk" href="#walk">Walk</a
+        ><a id="nav-again" href="#again">Rescue</a><a id="nav-matches" href="#matches">Matches</a>
+      </nav>
+      <span class="hd"
+        ><span data-music="calm"></span
+        ><span class="looks" role="group" aria-label="Colors"
+          ><button data-v="stone" aria-label="Stone and ink blue" title="Stone and ink blue">
+            <i style="background: #2f4a6d"></i></button
+          ><button data-v="espresso" aria-label="Espresso and cream" title="Espresso and cream">
+            <i style="background: #7a5438"></i></button></span
+      ></span>
+    </header>
+    <div id="loading">
+      <p id="load-t" role="status">Loading the games</p>
+      <div class="lb"><i id="load-bar"></i></div>
+    </div>
+    <div id="app" hidden>
+      <main id="view-map" hidden>
+        <canvas id="sky" aria-label="Map of the games as names in space. Click a name to open it."></canvas>
+        <div id="tip" hidden></div>
+        <form id="map-form" role="search">
+          <input
+            id="map-q"
+            type="search"
+            autocomplete="off"
+            placeholder="What are you looking for?"
+            aria-label="Search the games"
+          /><button type="button" id="map-clear" aria-label="Clear search" hidden>×</button>
+          <div id="map-ideas">
+            <button type="button">kasparov won</button><button type="button">comeback</button
+            ><button type="button">isolated queen's pawn</button><button type="button">1972</button
+            ><button type="button">e4 e5 Nf3 Nc6 Bb5 Nf6</button>
+          </div>
+        </form>
+        <div id="map-path" hidden></div>
+        <section id="map-play" aria-label="Play moves to filter the map" hidden>
+          <div id="mp-board" class="play" aria-label="Chess board"></div>
+          <div id="mp-side">
+            <p id="mp-say" aria-live="polite"></p>
+            <div id="mp-row">
+              <button id="mp-back" aria-label="Step back">‹</button
+              ><button id="mp-fwd" aria-label="Play the most common move">›</button
+              ><button id="mp-start">Start</button
+              ><button id="mp-close" aria-label="Close the board">×</button>
+            </div>
+          </div>
+        </section>
+        <aside id="map-panel" hidden aria-live="polite"></aside>
+        <div id="map-foot">
+          <div class="tabs" id="map-group" role="group" aria-label="Group by">
+            <button data-v="fam" aria-pressed="true">Opening</button
+            ><button data-v="str" aria-pressed="false">Pawn structure</button
+            ><button data-v="match" aria-pressed="false">Match</button>
+          </div>
+          <button id="map-open" hidden>Play moves</button><button id="zoom-fit" hidden>See all</button
+          ><span id="map-key" class="key" hidden
+            ><b class="w">White won</b><b class="d">Drawn</b><b class="l">Black won</b></span
+          >
+        </div>
+      </main>
+      <main id="view-explorer" class="two" hidden>
+        <section class="left">
+          <p class="turn" id="ex-turn" role="status"></p>
+          <div id="ex-board" class="play" aria-label="Chess board"></div>
+          <div class="tools">
+            <button id="ex-back" aria-label="Step back">‹</button
+            ><button id="ex-fwd" aria-label="Play the most common move">›</button
+            ><button id="ex-reset">Start</button>
+            <div class="tabs" id="ex-side" role="group" aria-label="Side of the board">
+              <button data-v="w" aria-pressed="true">White</button
+              ><button data-v="b" aria-pressed="false">Black</button>
+            </div>
+          </div>
+        </section>
+        <section class="right">
+          <h2 id="ex-name"></h2>
+          <p id="ex-sum" class="sum" aria-live="polite"></p>
+          <div id="ex-line"></div>
+          <div class="mv mvh" id="ex-head">
+            <span></span><span class="n">Games</span><span></span><span class="s">Score</span
+            ><span class="e">Engine</span>
+          </div>
+          <div id="ex-moves"></div>
+          <button id="ex-more">More moves</button>
+          <details class="cut">
+            <summary id="ex-cut-t"></summary>
+            <input
+              id="ex-cut"
+              type="range"
+              min="74"
+              max="94"
+              value="88"
+              aria-label="Lowest accuracy allowed for either player"
+            />
+            <p class="sub">Accuracy of the player who did worse. Slide fully left for every game.</p>
+          </details>
+          <details id="ex-gbox">
+            <summary id="ex-games-h">Games</summary>
+            <div id="ex-games" class="grs"></div>
+          </details>
+        </section>
+      </main>
+      <main id="view-repertoire" class="two" hidden>
+        <section class="left">
+          <p class="turn" id="rp-turn" role="status"></p>
+          <div id="rp-board" class="play" aria-label="Chess board"></div>
+          <div class="tools">
+            <button id="rp-back" aria-label="Step back">‹</button
+            ><button id="rp-fwd" aria-label="Step forward">›</button><button id="rp-start">Start</button
+            ><button id="rp-draw" aria-pressed="false" style="margin-left: auto">Draw</button
+            ><button id="rp-clear" hidden>Clear</button
+            ><button id="rp-engine" aria-pressed="false">Engine</button>
+          </div>
+        </section>
+        <section class="right" id="rp-side"></section>
+        <div id="rp-toast" role="status" hidden></div>
+      </main>
+      <main id="view-walk" class="two" hidden>
+        <section class="left">
+          <p class="who" id="wk-cap"></p>
+          <div id="wk-board" aria-label="Chess board"></div>
+          <div class="tools">
+            <button id="wk-again">Play it again</button
+            ><span id="wk-key" class="sub" hidden>Red was played, blue was better</span>
+          </div>
+        </section>
+        <section class="right">
+          <div class="tabs" id="rooms" role="group" aria-label="Rooms"></div>
+          <div id="wk-story" aria-live="polite"></div>
+          <div class="btns">
+            <button id="wk-open" class="main">Open the game</button
+            ><span class="arr"
+              ><button id="walk-prev" aria-label="Previous">‹</button
+              ><button id="walk-next" aria-label="Next">›</button></span
+            ><span id="wk-count" class="sub"></span>
+          </div>
+          <div id="wk-list" class="grs"></div>
+          <p class="sub" id="wk-foot"></p>
+        </section>
+      </main>
+      <main id="view-today" class="two" hidden>
+        <section class="left">
+          <p class="who"><b id="dy-who"></b></p>
+          <div id="dy-board" class="play" aria-label="Chess board"></div>
+          <p class="who">
+            <b id="dy-you"></b
+            ><span id="dy-tools" class="dy-nav"
+              ><button id="dy-clear" hidden>Clear</button
+              ><button id="dy-draw" aria-pressed="false">Draw</button
+              ><button id="dy-prev" aria-label="Step back">‹</button
+              ><button id="dy-next" aria-label="Step forward">›</button></span
+            >
+          </p>
+        </section>
+        <section class="right" id="dy-side" aria-live="polite"></section>
+      </main>
+      <main id="view-again" class="two" hidden>
+        <section class="left">
+          <div class="ag-top">
+            <p class="turn" id="ag-turn" role="status"></p>
+            <b id="ag-clock" class="mono" role="timer"></b>
+          </div>
+          <div id="ag-board" class="play" aria-label="Chess board"></div>
+          <div
+            class="grip"
+            id="ag-grip"
+            role="meter"
+            aria-label="Your winning chances"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <i></i>
+          </div>
+        </section>
+        <section class="right" id="ag-side" aria-live="polite"></section>
+      </main>
+      <main id="view-matches" class="two" hidden>
+        <section class="left">
+          <p class="who" id="mt-cap"></p>
+          <div id="mt-board" aria-label="Chess board"></div>
+          <div class="tools">
+            <button id="mt-open">Open the game</button
+            ><span class="dy-nav" style="margin-left: auto"
+              ><button id="mt-prev" aria-label="Earlier match">Earlier</button
+              ><button id="mt-next" aria-label="Later match">Later</button></span
+            >
+          </div>
+        </section>
+        <section class="right" id="mt-side"></section>
+      </main>
+      <main id="view-game" class="two" hidden>
+        <section class="left">
+          <p class="who" id="g-top"></p>
+          <div id="g-board"></div>
+          <p class="who" id="g-bot"></p>
+          <div class="tools">
+            <button id="g-prev" aria-label="Step back">‹</button
+            ><button id="g-next" aria-label="Step forward">›</button><button id="g-play">Play</button
+            ><b id="g-at" class="mono"></b><button id="g-flip">Flip</button>
+          </div>
+        </section>
+        <section class="right">
+          <div class="ghead">
+            <button id="g-back">‹ Back</button><button id="g-star" aria-pressed="false">☆ Save</button>
+          </div>
+          <h2 id="g-title"></h2>
+          <p id="g-sub" class="sum"></p>
+          <p id="g-open" class="sub"></p>
+          <div class="tabs" role="group" aria-label="About this game">
+            <button id="gt-game">Game</button><button id="gt-moves">Moves</button
+            ><button id="gt-notes">Notes</button>
+          </div>
+          <div id="gp-game">
+            <div id="g-graph"></div>
+            <p id="g-say" aria-live="polite"></p>
+            <h3 id="g-th">Turning points</h3>
+            <div id="g-turns" class="grs"></div>
+            <div class="btns">
+              <button id="g-rel" class="main">Find games like this</button
+              ><button id="g-exp">Open in explorer</button>
+            </div>
+          </div>
+          <div id="gp-moves" hidden>
+            <div id="g-tally" hidden></div>
+            <div id="g-list"></div>
+            <p class="sub">
+              The labels are worked out with Stockfish from how much each move changed the winning chances.
+              <a href="./#credits">Credits</a>.
+            </p>
+          </div>
+          <div id="gp-notes" hidden>
+            <textarea
+              id="g-note"
+              rows="8"
+              aria-label="Your notes on this game"
+              placeholder="What do you want to remember about this game?"
+            ></textarea>
+            <p class="sub" id="g-nstate" role="status"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="music/music.js"></script>
+    <script src="vendor/chess.js"></script>
+    <script src="engine.js"></script>
+    <script src="library/core.js"></script>
+    <script src="library/map.js"></script>
+    <script src="library/explorer.js"></script>
+    <script src="library/repertoire.js"></script>
+    <script src="library/game.js"></script>
+    <script src="library/walk.js"></script>
+    <script src="library/again.js"></script>
+    <script src="library/today.js"></script>
+    <script src="library/matches.js"></script>
+    <script src="library/main.js"></script>
+  </body>
+</html>

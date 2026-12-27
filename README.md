@@ -30,6 +30,22 @@ An engine can tell you the best move in any position, and you can still make the
 
 **It remembers.** Every plan, note and lesson goes into a memory bank you can search, along with the thinking habits that keep coming up.
 
+## The games library
+
+The [games pages](https://kkaziruk.github.io/chess-improvement-system/games.html) hold every World Championship game from 1886 to 2024: 1,158 games, with every position checked by Stockfish.
+
+[![The map of openings](web/library/map.jpg)](https://kkaziruk.github.io/chess-improvement-system/games.html)
+
+- **Map**: the openings, pawn structures or matches as names in space. Zoom in and they open into variations and then single games. Search takes names, results, years or moves ("kasparov won", "e4 c5 Nf3").
+- **Today**: one position a day with one clear answer. Every legal move was scored beforehand, so a wrong move shows the reply that punishes it.
+- **Explorer**: what was played from any position, how it scored, and what the engine thinks.
+- **Repertoire**: eight openings to start from. Add your own moves, notes and arrows, or paste a PGN. They stay in your browser.
+- **Walk**: famous moments, one board at a time.
+- **Rescue**: winning positions that a champion or challenger let slip. Take over and beat Stockfish, on a clock that gets shorter each time you succeed.
+- **Matches**: every match as a running score.
+
+I use the same pages on my own games. Those stay private, so this version runs on games everyone knows.
+
 ## What it found in my games
 
 I ran it on 3,110 of my own games. Two habits hold up, in recent games and in older ones:
@@ -81,6 +97,8 @@ python patterns.py ../data/table.pkl ../data/games.jsonl ../data/evals.db ../dat
 python positions.py own ../data/out/games.jsonl ../data/out/moments.jsonl ../web/positions.json --ids <position ids>
 ```
 
+To rebuild the games library, put the tables from [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) in `data/openings/`, then run `champions.py eval`, `champions.py check` and `champions.py write`.
+
 `openings.py` and `timeloss.py` read the same table, for results by opening and for games lost on the clock.
 
 How the analysis avoids fooling you:
@@ -101,15 +119,18 @@ Screening many patterns will still turn up some by chance, and an association is
 | `web/runtime.js` | saving, speech and other services the page can use |
 | `web/index.html`, `home.js` | the landing page |
 | `web/board.html`, `app.js` | the planning board and the memory bank |
+| `web/games.html`, `library/` | the games library and its data |
+| `analysis/champions.py` | evaluates the World Championship games and writes that data |
 | `analysis/` | the game analysis tools; [data formats](docs/data-contract.md) |
 | `docs/findings.md` | what the analysis found in my games |
 | `positions/games.pgn` | the classic games; `StudyPly` marks the move to plan |
+| `positions/world-championship.pgn` | every World Championship game, 1886 to 2024 |
 
 ## Tests
 
 ```sh
 npm install && npx playwright install chromium
-npm test                 # coaching rules and the stress test
+npm test                 # coaching rules, the stress test and the library's data
 npm run test:browser     # the real page with the real engine
 python -m pytest tests   # structures, statistics, and the whole pipeline on made-up archives
 ```
@@ -123,4 +144,4 @@ python -m pytest tests   # structures, statistics, and the whole pipeline on mad
 
 ## Licence
 
-GPL-3.0-or-later, because the page ships [Stockfish.js](https://github.com/nmrugg/stockfish.js) 19 (GPLv3). Chess pieces by Colin M.L. Burnett (GPLv2+). Rules by [chess.js](https://github.com/jhlywa/chess.js) 0.10.3 (BSD-2-Clause). The licence texts are in `web/vendor/`. The font is [Figtree](web/fonts/OFL-figtree.txt) (OFL), and the music is all CC0, [credited here](web/music/credits.txt).
+GPL-3.0-or-later, because the page ships [Stockfish.js](https://github.com/nmrugg/stockfish.js) 19 (GPLv3). Chess pieces by Colin M.L. Burnett (GPLv2+). Rules by [chess.js](https://github.com/jhlywa/chess.js) 0.10.3 (BSD-2-Clause). The licence texts are in `web/vendor/`. Opening names come from [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (CC0). The font is [Figtree](web/fonts/OFL-figtree.txt) (OFL), and the music is all CC0, [credited here](web/music/credits.txt).

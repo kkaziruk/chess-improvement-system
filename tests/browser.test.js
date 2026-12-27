@@ -113,10 +113,46 @@ test('the landing page leads to the position you pick', async () => {
   await page.goto(root + 'index.html');
   await page.waitForSelector('#positions a');
   assert.equal(await page.locator('#positions a').count(), 10);
-  assert.equal(await page.locator('.go .main').getAttribute('href'), 'board.html');
+  assert.equal(await page.locator('.hero .main').getAttribute('href'), 'board.html');
   await page.click('#positions a:nth-child(9)');
   await page.waitForFunction(() => /You are White/.test(document.querySelector('#turn')?.textContent));
   assert.match(await page.getAttribute('#board', 'aria-label'), /r3k2r\/pp1qn1pp/);
+});
+
+test('the games library: map, search, explorer, a game and the day', async () => {
+  const root = `http://localhost:${server.address().port}/`;
+  await page.goto(root + 'games.html');
+  await page.waitForSelector('#app:not([hidden])', { timeout: 30000 });
+  await page.fill('#map-q', 'kasparov won');
+  await page.waitForSelector('#map-panel:not([hidden])');
+  assert.match(await text('#map-panel'), /Kasparov/);
+  await page.goto(root + 'games.html#explorer');
+  await page.waitForSelector('#ex-moves .mv');
+  assert.match(await text('#ex-sum'), /1,158/);
+  await page.click('#ex-moves .mv');
+  assert.match(await text('#ex-turn'), /Black to move/);
+  await page.goto(root + 'games.html#game-1972-6');
+  await page.waitForFunction(() => /Fischer v Spassky/.test(document.querySelector('#g-title').textContent));
+  assert.match(await text('#g-sub'), /1972, game 6\. Fischer won/);
+  await page.fill('#g-note', 'The Tartakower').catch(async () => {
+    await page.click('#gt-notes');
+    await page.fill('#g-note', 'The Tartakower');
+  });
+  await page.goto(root + 'games.html#today');
+  await page.click('button:text-is("Show me")');
+  await page.waitForSelector('#dy-side button:text-is("Open the game")');
+  await page.goto(root + 'games.html#matches');
+  await page.waitForSelector('.rv-score');
+});
+
+test('a slipped win can be taken over against the engine', async () => {
+  await page.goto(`http://localhost:${server.address().port}/games.html#again`);
+  await page.click('button:text-is("Take over")');
+  await page.waitForFunction(() => document.querySelector('#ag-turn').textContent === 'Your move', null, {
+    timeout: 40000,
+  });
+  await page.click('text=Give up');
+  assert.match(await text('#ag-side'), /Stopped/);
 });
 
 test('nothing threw along the way', () => assert.deepEqual(errors, []));

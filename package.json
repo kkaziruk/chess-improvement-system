@@ -6,9 +6,9 @@
   "license": "GPL-3.0-or-later",
   "scripts": {
     "start": "http-server web -p 8000 -c-1",
-    "test": "node --test tests/coach.test.js",
+    "test": "node --test tests/coach.test.js tests/library.test.js",
     "test:browser": "node --test tests/browser.test.js",
-    "format": "prettier --write \"web/*.{js,css,html}\" \"tests/*.js\""
+    "format": "prettier --write \"web/*.{js,css,html}\" \"web/library/*.{js,css}\" \"tests/*.js\""
   },
   "devDependencies": {
     "http-server": "^14.1.1",

@@ -1,0 +1,213 @@
+[
+ {
+  "room": "Famous moves",
+  "about": "Ten moves from World Championship games that people still talk about. The engine doesn’t like all of them.",
+  "items": [
+   {
+    "id": "1935-26",
+    "ply": 41,
+    "title": "Euwe gives a piece for three pawns",
+    "text": "21. Nxf5. Euwe lets Alekhine take the bishop on c3, and gets three pawns and the centre for it. The e- and f-pawns then roll up the board, and he wins in 47 moves. He took the title from Alekhine in this match."
+   },
+   {
+    "id": "1960-6",
+    "ply": 42,
+    "title": "Tal’s knight on f4",
+    "text": "21... Nf4. Tal puts his knight where a pawn can take it, to open lines for his bishop and rooks. The engine gives him only 39% after it. Botvinnik had to work that out at the board, and lost."
+   },
+   {
+    "id": "1966-10",
+    "ply": 59,
+    "title": "Petrosian’s queen on h8",
+    "text": "30. Qh8+. The queen goes to a square next to the king. If 30... Kxh8, then 31. Nxf7+ forks the king and the queen on g5, and White comes out well ahead. Spassky resigned."
+   },
+   {
+    "id": "1969-19",
+    "ply": 47,
+    "title": "Spassky’s knight on g5",
+    "text": "24. Ng5. The threat is mate on h7. Taking the knight with the pawn loses to 25. Qxh5+, and Petrosian resigned."
+   },
+   {
+    "id": "1972-6",
+    "ply": 75,
+    "title": "Fischer takes on f6",
+    "text": "38. Rxf6. Fischer had pushed the pawns, tied Black to the back ranks and doubled on the f-file. Now he gives a rook for a knight to open the king up. Spassky resigned three moves later."
+   },
+   {
+    "id": "1985-16",
+    "ply": 32,
+    "title": "Kasparov’s knight on d3",
+    "text": "16... Nd3. The knight lands in the middle of White’s position and stays there until move 34. Karpov’s rooks and knights never find good squares, and Kasparov wins in 40 moves."
+   },
+   {
+    "id": "1986-22",
+    "ply": 81,
+    "title": "The sealed move",
+    "text": "41. Nd7. The game was adjourned here, and this was the move Kasparov had written down in the envelope. The knight heads for f8, where it joins the queen against Black’s king. Karpov resigned five moves later."
+   },
+   {
+    "id": "1990-20",
+    "ply": 51,
+    "title": "Kasparov takes on h6",
+    "text": "26. Nxh6. White puts a knight where a pawn can take it, to break up the pawns in front of the king. Karpov runs his own pawn down to b2 instead, and the attack gets there first."
+   },
+   {
+    "id": "2016-16",
+    "ply": 99,
+    "title": "Carlsen ends the match",
+    "text": "50. Qh6+. If the king takes the queen, 51. Rh8 is mate. If the pawn takes it, 51. Rxf7 is mate. It was the last move of the match, played in the rapid tie-break."
+   },
+   {
+    "id": "2023-6",
+    "ply": 87,
+    "title": "Ding finds time for a quiet move",
+    "text": "44. Qf7. Black has a pawn one step from queening. Ding plays a quiet move all the same, next to Black’s king, and Nepomniachtchi resigned. Ding’s chances were 81% before the move and 94% after it."
+   }
+  ]
+ },
+ {
+  "room": "Comebacks",
+  "about": "Won by the player who had been losing. The percentages are winning chances, from Stockfish.",
+  "items": [
+   {
+    "id": "1889-15",
+    "ply": 44,
+    "title": "Steinitz comes back from 10%",
+    "text": "After 22... Kg8 Chigorin was close to winning. He let the chance go, and Steinitz won in 36 moves."
+   },
+   {
+    "id": "1934-21",
+    "ply": 62,
+    "title": "Alekhine turns it around",
+    "text": "At 31... Bd8 Alekhine’s winning chances were 24%. Bogoljubov let him back in, and Alekhine won in 63 moves."
+   },
+   {
+    "id": "1958-15",
+    "ply": 81,
+    "title": "Botvinnik forgets the clock",
+    "text": "After 41. h3 Smyslov’s chances were 22%. Fourteen moves later Botvinnik was still better, and his time ran out while he was thinking."
+   },
+   {
+    "id": "1978-17",
+    "ply": 78,
+    "title": "Karpov finds a mate",
+    "text": "Korchnoi had the better chances for most of this game. He was short of time, and 39... Nf3+ ended it: 40. gxf3 Rg6+ 41. Kh1 Nf2 is mate."
+   },
+   {
+    "id": "1986-18",
+    "ply": 54,
+    "title": "Karpov survives an attack",
+    "text": "After 27... Kf7 Karpov’s king was in the open and his chances were 23%. Kasparov let it slip, and Karpov won in 58 moves."
+   },
+   {
+    "id": "2006-2",
+    "ply": 62,
+    "title": "Topalov misses a forced win",
+    "text": "At 31... Bxf8 Kramnik’s chances were 11%. 32. Rxg4+ would have won for White. Topalov played 32. Qg6+ instead, and Kramnik won the endgame."
+   }
+  ]
+ },
+ {
+  "room": "Clean wins",
+  "about": "Long wins with very few mistakes. Accuracy uses Lichess’s published formula with our own Stockfish evaluations.",
+  "items": [
+   {
+    "id": "1935-19",
+    "ply": 113,
+    "title": "Alekhine v Euwe, 1935",
+    "text": "96.7% accuracy over 57 moves, from a Slav Defence. The last move was 57. h4."
+   },
+   {
+    "id": "1969-10",
+    "ply": 75,
+    "title": "Petrosian v Spassky, 1969",
+    "text": "97.1% accuracy in 38 moves. The last move was 38. Bxg7."
+   },
+   {
+    "id": "1972-6",
+    "ply": 81,
+    "title": "Fischer v Spassky, 1972",
+    "text": "97.2% accuracy in 41 moves. Fischer nearly always opened with the king’s pawn. Here he played 1. c4 and won a Queen’s Gambit. The last move was 41. Qf4."
+   },
+   {
+    "id": "1981-4",
+    "ply": 105,
+    "title": "Karpov v Korchnoi, 1981",
+    "text": "97.0% accuracy over 53 moves, against the Petrov. The last move was 53. Qd4+."
+   },
+   {
+    "id": "2004-14",
+    "ply": 81,
+    "title": "Kramnik v Leko, 2004",
+    "text": "97.2% accuracy in a game he had to win. Kramnik was a point behind with one game left, and winning it drew the match and kept his title. The last move was 41. Nf7+."
+   },
+   {
+    "id": "2007-17",
+    "ply": 77,
+    "title": "Anand v Svidler, 2007",
+    "text": "96.7% accuracy against the Marshall Attack, in the tournament that made Anand champion. The last move was 39. Bxg5."
+   }
+  ]
+ },
+ {
+  "room": "Mistakes",
+  "wrong": true,
+  "about": "One move that changed the game. Winning chances are for the player who made the mistake.",
+  "items": [
+   {
+    "id": "1892-23",
+    "ply": 63,
+    "title": "Chigorin allows mate in two",
+    "text": "32. Bb4. The bishop on d6 was guarding h2. Chigorin moved it away, Steinitz took on h2, and it was mate next move. Chances went from 77% to 0%, and it was the last game of the match."
+   },
+   {
+    "id": "1910a-10",
+    "ply": 70,
+    "title": "Schlechter gives up a rook",
+    "text": "35... Rxf4. Schlechter led by a point, with only this game left. His chances went from 56% to 49%, and Lasker ground out a win to draw the match and stay champion."
+   },
+   {
+    "id": "1951-6",
+    "ply": 113,
+    "title": "Bronstein moves his king",
+    "text": "57. Kc2. The check 57. Ne6+ first would have held the draw. After this 57... Kg3 wins, and Bronstein resigned. The match ended level, so Botvinnik kept the title."
+   },
+   {
+    "id": "1987-23",
+    "ply": 100,
+    "title": "Kasparov sees a combination that isn’t there",
+    "text": "50... R7f3. Kasparov gave a rook, and Karpov refuted it with 52. Rc7+ and 53. Bh6. Chances went from 50% to 22%. Kasparov then had to win the last game to keep his title, and did."
+   },
+   {
+    "id": "2013-9",
+    "ply": 55,
+    "title": "Anand blocks with the wrong piece",
+    "text": "28. Nf1. Black has just made a queen with check. 28. Bf1 keeps the game going. After the knight move, 28... Qe1 wins, and Anand resigned. Chances went from 61% to 18%."
+   },
+   {
+    "id": "2014-6",
+    "ply": 51,
+    "title": "Carlsen’s slip, and nobody noticed",
+    "text": "26. Kd2. It allows 26... Nxe5, which wins two pawns with a discovered attack. Anand answered 26... a4 straight away and missed it. Carlsen won the game."
+   },
+   {
+    "id": "2021-9",
+    "ply": 53,
+    "title": "Nepomniachtchi traps his own bishop",
+    "text": "27. c5. After 27... c6 the bishop on b7 has no way out, and Carlsen won it a few moves later. Chances went from 51% to 26%."
+   },
+   {
+    "id": "2023-12",
+    "ply": 68,
+    "title": "Nepomniachtchi pushes the f-pawn",
+    "text": "34... f5. It leaves the pawn on e6 without support, and 35. Rxe6 opens the king up. Chances went from 50% to 15%, four moves before the end."
+   },
+   {
+    "id": "2024-14",
+    "ply": 109,
+    "title": "Ding’s rook move in the last game",
+    "text": "55. Rf2. It lets Black trade rooks and then bishops with 55... Rxf2 and 56... Bd5, and the pawn ending is lost. Until then the game was heading for a draw. It made Gukesh champion."
+   }
+  ]
+ }
+]
