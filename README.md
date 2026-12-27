@@ -4,7 +4,7 @@
 
 This is my chess improvement system. It goes through my chess.com games, finds the habits that cost me points, and turns those moments into positions to train on. Then I explain my plan out loud, Stockfish tries to break it, and a coach asks me what I missed.
 
-**[Open the training board](https://kkaziruk.github.io/chess-improvement-system/)**. It runs in your browser, with nothing to install.
+**[Open the site](https://kkaziruk.github.io/chess-improvement-system/)**. It runs in your browser, with nothing to install.
 
 An engine can tell you the best move in any position, and you can still make the same mistake for years. It never shows you the habit behind the move. Finding that habit takes thousands of games, a fair comparison, and care not to mistake chance for a pattern. Fixing it means catching the thought before the move is played.
 
@@ -99,7 +99,8 @@ Screening many patterns will still turn up some by chance, and an association is
 | `web/coach.js` | which flaws get a question, how answers are graded, reading a plan from words |
 | `web/prompts.js` | prompts for an optional language-model coach |
 | `web/runtime.js` | saving, speech and other services the page can use |
-| `web/app.js` | the board and the pages |
+| `web/index.html`, `home.js` | the landing page |
+| `web/board.html`, `app.js` | the planning board and the memory bank |
 | `analysis/` | the game analysis tools; [data formats](docs/data-contract.md) |
 | `docs/findings.md` | what the analysis found in my games |
 | `positions/games.pgn` | the classic games; `StudyPly` marks the move to plan |

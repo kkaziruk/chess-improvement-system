@@ -23,7 +23,7 @@ const errors = [];
 
 test.before(async () => {
   server = http.createServer((req, res) => {
-    const f = path.join(web, req.url === '/' ? 'index.html' : decodeURI(req.url.split('?')[0]));
+    const f = path.join(web, req.url === '/' ? 'board.html' : decodeURI(req.url.split('?')[0]));
     if (!f.startsWith(web) || !fs.existsSync(f)) return res.writeHead(404).end();
     res.writeHead(200, { 'content-type': types[path.extname(f)] || 'text/plain' });
     fs.createReadStream(f).pipe(res);
@@ -106,6 +106,17 @@ test('the position can be played out against the engine', async () => {
   });
   await page.click('text=Stop and review');
   assert.match(await text('#playout'), /You started at/);
+});
+
+test('the landing page leads to the position you pick', async () => {
+  const root = `http://localhost:${server.address().port}/`;
+  await page.goto(root + 'index.html');
+  await page.waitForSelector('#positions a');
+  assert.equal(await page.locator('#positions a').count(), 10);
+  assert.equal(await page.locator('.go .main').getAttribute('href'), 'board.html');
+  await page.click('#positions a:nth-child(9)');
+  await page.waitForFunction(() => /You are White/.test(document.querySelector('#turn')?.textContent));
+  assert.match(await page.getAttribute('#board', 'aria-label'), /r3k2r\/pp1qn1pp/);
 });
 
 test('nothing threw along the way', () => assert.deepEqual(errors, []));

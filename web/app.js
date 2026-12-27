@@ -1828,7 +1828,9 @@
       work('The positions could not be loaded. Reload the page to try again.');
       return;
     }
-    const at = POS.findIndex((p) => p.id === store.get('pb-at'));
+    // board.html#some-id opens that position; otherwise carry on where you left off
+    const asked = POS.findIndex((p) => p.id === location.hash.slice(1)),
+      at = asked < 0 ? POS.findIndex((p) => p.id === store.get('pb-at')) : asked;
     go(at < 0 ? 0 : at);
     $('engine-state').textContent = 'Loading Stockfish…';
     eng.start().then(

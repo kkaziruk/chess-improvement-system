@@ -1,0 +1,40 @@
+@font-face {
+  font-family: Figtree;
+  src: url(fonts/figtree.woff2) format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --bg: #e9e7e1;
+  --tint: #dcd9d0;
+  --ink: #1f2a38;
+  --soft: #565d69;
+  --line: #c3bfb4;
+  --act: #2f4a6d;
+  --on: #fff;
+  --good: #2b6140;
+  --warn: #7a4a06;
+  --bad: #96302a;
+  --l: #f3f0e8;
+  --d: #8497ae;
+  --mark: rgba(47, 74, 109, 0.34);
+  --pick: rgba(47, 74, 109, 0.5);
+  --dot: rgba(31, 42, 56, 0.5);
+  --arrow: #b4622d;
+}
+:root[data-look='espresso'] {
+  --bg: #f4ecdd;
+  --tint: #e7dac5;
+  --ink: #35241b;
+  --soft: #6a5645;
+  --line: #d0bfa5;
+  --act: #4a3023;
+  --on: #f8f1e4;
+  --l: #f2e4c9;
+  --d: #a27c5b;
+  --mark: rgba(108, 72, 30, 0.34);
+  --pick: rgba(74, 48, 35, 0.5);
+  --dot: rgba(53, 36, 27, 0.5);
+  --arrow: #a8481f;
+}

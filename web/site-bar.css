@@ -95,3 +95,13 @@ body > header [data-music] .list :focus-visible {
     white-space: nowrap;
   }
 }
+/* the knight goes home */
+.site a:has(img) {
+  opacity: 1;
+  padding: 4px 8px;
+}
+.site img {
+  width: 30px;
+  height: 30px;
+  display: block;
+}

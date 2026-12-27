@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="vendor/pieces/wN.svg" />
+    <title>Planning board</title>
+    <meta
+      name="description"
+      content="Explain your plan in a chess middlegame. Stockfish tests it against the strongest replies, and a coach asks questions before showing the answer."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script src="look.js"></script>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="site-bar.css" />
+  </head>
+  <body>
+    <header>
+      <div class="site" role="navigation" aria-label="Site">
+        <a href="./" aria-label="Home"><img src="vendor/pieces/wN.svg" alt="" /></a>
+        <h1>Planning board</h1>
+      </div>
+      <nav aria-label="Sections">
+        <button id="tab-board" aria-pressed="true">Board</button
+        ><button id="tab-notebook" aria-pressed="false">Memory bank</button><span data-music="calm"></span
+        ><span class="looks" role="group" aria-label="Colors"
+          ><button data-v="stone" aria-label="Stone and ink blue" title="Stone and ink blue">
+            <i style="background: #2f4a6d"></i></button
+          ><button data-v="espresso" aria-label="Espresso and cream" title="Espresso and cream">
+            <i style="background: #7a5438"></i></button
+        ></span>
+      </nav>
+    </header>
+    <main id="view-board">
+      <div class="strip" id="strip" role="group" aria-label="Positions"></div>
+      <section class="left" aria-label="Chess board">
+        <p id="turn" role="status"></p>
+        <div id="board" tabindex="0">
+          <div id="squares"></div>
+          <svg id="arrows" viewBox="0 0 8 8" aria-hidden="true"></svg>
+        </div>
+        <div class="tools">
+          <button id="mode-move" aria-pressed="true">Move</button>
+          <button id="mode-draw" aria-pressed="false">Draw</button>
+          <span class="gap"></span>
+          <button id="step-back" aria-label="Step back">‹</button>
+          <button id="step-fwd" aria-label="Step forward">›</button>
+          <button id="reset">Reset</button>
+          <button id="clear-arrows" aria-label="Clear arrows">Clear</button>
+        </div>
+        <div id="lines"></div>
+      </section>
+      <section class="right">
+        <div id="plan-panel">
+          <h2>What is your plan?</h2>
+          <textarea id="plan" rows="7" aria-label="Your plan"></textarea>
+          <p class="partial" id="partial-plan" aria-live="polite"></p>
+          <div class="row">
+            <button class="mic" id="mic-plan" data-for="plan" hidden>Speak</button
+            ><button class="main" id="commit">Commit to my plan</button>
+          </div>
+        </div>
+        <div id="progress" role="status" hidden></div>
+        <div id="talk" hidden>
+          <p class="sub" id="talk-intro"></p>
+          <p id="talk-now" aria-live="polite"></p>
+          <textarea id="answer" rows="4" aria-label="Your answer"></textarea>
+          <p class="partial" id="partial-answer" aria-live="polite"></p>
+          <div class="row">
+            <button class="mic" id="mic-answer" data-for="answer" hidden>Speak</button
+            ><button class="main" id="answer-send">Answer</button><button id="answer-show">Show me</button
+            ><button id="answer-skip">Skip to the evaluation</button>
+          </div>
+          <div id="talk-more"></div>
+        </div>
+        <div id="result" hidden></div>
+        <div id="playout" hidden></div>
+        <div id="after" hidden>
+          <div id="lesson">
+            <label for="takeaway">Your lesson from this position, in your own words</label>
+            <textarea id="takeaway" rows="2"></textarea>
+            <p class="partial" id="partial-takeaway" aria-live="polite"></p>
+            <div class="row">
+              <button class="mic" id="mic-takeaway" data-for="takeaway" hidden>Speak</button
+              ><span id="take-state" class="sub"></span>
+            </div>
+          </div>
+          <div id="ask" hidden>
+            <div id="chat" aria-live="polite"></div>
+            <label for="reply">Defend your plan, or ask about it</label>
+            <textarea id="reply" rows="3"></textarea>
+            <p class="partial" id="partial-reply" aria-live="polite"></p>
+            <div class="row">
+              <button class="mic" id="mic-reply" data-for="reply" hidden>Speak</button
+              ><button class="main" id="send">Send</button>
+            </div>
+            <div id="chat-old"></div>
+          </div>
+          <div class="row acts">
+            <button id="play">Play it out</button><button id="again">Try again</button
+            ><button id="next">Next position</button
+            ><button id="flag" aria-pressed="false">This evaluation looks wrong</button>
+          </div>
+        </div>
+        <details id="note-box">
+          <summary>Note on this position</summary>
+          <textarea id="note" rows="4" aria-label="Note on this position"></textarea>
+          <p class="partial" id="partial-note" aria-live="polite"></p>
+          <div class="row">
+            <button class="mic" id="mic-note" data-for="note" hidden>Speak</button
+            ><span id="note-state" class="sub"></span>
+          </div>
+        </details>
+      </section>
+    </main>
+    <main id="view-notebook" hidden>
+      <div class="nb-head">
+        <h2>Memory bank</h2>
+        <input
+          id="search"
+          type="search"
+          placeholder="Search your plans and notes"
+          aria-label="Search your plans and notes"
+        />
+      </div>
+      <div id="thinking"></div>
+      <div id="entries"></div>
+    </main>
+    <footer>
+      <span id="save-state"></span> <span id="engine-state"></span><br />Engine:
+      <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js 19</a>, GPLv3 (<a
+        href="vendor/stockfish/Copying.txt"
+        >licence</a
+      >). Pieces by Colin M.L. Burnett, GPLv2+. Rules by
+      <a href="https://github.com/jhlywa/chess.js">chess.js</a>. Font:
+      <a href="fonts/OFL-figtree.txt">Figtree</a>. <a href="music/credits.txt">Music credits</a>.
+    </footer>
+    <script src="music/music.js"></script>
+    <script src="vendor/chess.js"></script>
+    <script src="engine.js"></script>
+    <script src="coach.js"></script>
+    <script src="prompts.js"></script>
+    <script src="runtime.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
