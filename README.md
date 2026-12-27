@@ -4,7 +4,7 @@
 
 This is my chess improvement system. It goes through my chess.com games, finds the habits that cost me points, and turns those moments into positions to train on. Then I explain my plan out loud, Stockfish tries to break it, and a coach asks me what I missed.
 
-**[Open the site](https://kkaziruk.github.io/chess-improvement-system/)**. It runs in your browser, with nothing to install.
+**[Open Lekochess](https://kkaziruk.github.io/lekochess/)**, the site that grew out of this, with films and lessons as well ([its code](https://github.com/kkaziruk/lekochess)). To look through my own games, [open the version in this repository](https://kkaziruk.github.io/chess-improvement-system/). Both run in your browser, with nothing to install.
 
 An engine can tell you the best move in any position, and you can still make the same mistake for years. It never shows you the habit behind the move. Finding that habit takes thousands of games, a fair comparison, and care not to mistake chance for a pattern. Fixing it means catching the thought before the move is played.
 
@@ -30,9 +30,9 @@ An engine can tell you the best move in any position, and you can still make the
 
 **It remembers.** Every plan, note and lesson goes into a memory bank you can search, along with the thinking habits that keep coming up.
 
-## The site
+## The site in this repository
 
-[Lekochess](https://kkaziruk.github.io/chess-improvement-system/) puts all of it in one place, with 3,110 of my own games and every World Championship game from 1886 to 2024. Every position in both was checked with Stockfish.
+[This version](https://kkaziruk.github.io/chess-improvement-system/) puts all of it in one place, with 3,110 of my own games and every World Championship game from 1886 to 2024. Every position in both was checked with Stockfish.
 
 [![The home page: three positions to work on, and what the analysis found](docs/home.png)](https://kkaziruk.github.io/chess-improvement-system/)
 
