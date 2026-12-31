@@ -8,7 +8,7 @@ The nine patterns use my blitz games since June 2026, and my earlier blitz games
 
 ## Two habits hold up
 
-**I lose won games on the clock.** With a clearly winning position and less than a minute left, I score 55%. My opponents score 71% in the same spot. With a minute or more left the gap is gone: I score 75% and they score 73%. So the trouble is the clock, not the technique.
+**I lose won games on the clock.** With a clearly winning position and less than a minute left, I score 55%. My opponents score 71% in the same spot. With a minute or more left the gap is gone: I score 75% and they score 73%. So the trouble is the clock.
 
 **I spend my time too early.** When I use at least 30 seconds more than my opponent on moves 11 to 25, I score 34% where the ratings predict 47%.
 
@@ -23,13 +23,13 @@ They may well be one habit: time spent in the early middlegame is missing at the
 
 ## What I am not sure of
 
-- **Ruy Lopez as Black** is the only one of 25 opening groups that is clearly below expectation: 25% over 63 games of all kinds, against 47%. With 25 groups tested and so few games, it is a place to look, not a conclusion.
+- **Ruy Lopez as Black** is the only one of 25 opening groups that is clearly below expectation: 25% over 63 games of all kinds, against 47%. With 25 groups tested and so few games, I can't be sure of it yet.
 - **The first game after a break** scores a little low, 43% against 47%.
 - **Closed e4/e5 centres as Black** look bad, but there are only 39 games.
 
 ## What turned out to be nothing
 
-- **Keeping the only d-pawn** looked like a strength. Measured from move 13 it disappears, so it is probably a result of playing well, not a cause.
+- **Keeping the only d-pawn** looked like a strength. Measured from move 13 it disappears, so it is probably a result of playing well.
 - **The symmetrical d4/d5 structure** scored above expectation lately and below it before. That is what noise looks like.
 - **The Caro-Kann** scores about what it should.
 

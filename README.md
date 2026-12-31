@@ -6,7 +6,7 @@ This is my chess improvement system. It goes through my chess.com games, finds t
 
 **[Open Lekochess](https://kkaziruk.github.io/lekochess/)**, the site that grew out of this. It does the same with your own Chess.com or Lichess games. To look through my own games, [open the version in this repository](https://kkaziruk.github.io/chess-improvement-system/). Both run in your browser, with nothing to install.
 
-An engine can tell you the best move in any position, and you can still make the same mistake for years. It never shows you the habit behind the move. Finding that habit takes thousands of games, a fair comparison, and care not to mistake chance for a pattern. Fixing it means catching the thought before the move is played.
+A mistake counts as my habit only if I make it more often than my opponents do in the same games.
 
 ![The coach asks what is wrong with the move, with the board set to that moment](docs/question.png)
 
